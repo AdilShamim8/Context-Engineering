@@ -55,6 +55,12 @@ If you can walk an interviewer through what each command prints — and why the 
 | [flashcards.md](flashcards.md) | Rapid-recall Q/A pairs for the last 48 hours |
 | [spaced-repetition.md](spaced-repetition.md) | A 30-day retrieval-practice schedule over the decks |
 | [study-plans.md](study-plans.md) | 1-day, 1-week, and 1-month schedules |
+| [traps-and-twists.md](traps-and-twists.md) | Eight follow-up traps and the recovery move for each |
+| [scenarios-retrieval.md](scenarios-retrieval.md) | Ten retrieval/knowledge scenarios with follow-ups |
+| [scenarios-production.md](scenarios-production.md) | Ten production, cost, and reliability scenarios |
+| [scenarios-security.md](scenarios-security.md) | Ten security and governance scenarios |
+| [scenarios-memory-agents.md](scenarios-memory-agents.md) | Ten memory, history, and agent scenarios |
+| [final-48-hours.md](final-48-hours.md) | The last-two-days protocol: consolidate, don't acquire |
 
 ## Standing rule
 
