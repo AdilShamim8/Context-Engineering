@@ -14,6 +14,7 @@
 | [Multimodal cheatsheet](multimodal.md) | Per-modality budgets, proxies, channel injection | Ch. 23 |
 | [Governance cheatsheet](governance.md) | Governed artifacts, change management, audit posture | Ch. 26 |
 | [Debugging cheatsheet](debugging.md) | Wrong-answer → fixed-stage procedure | Ch. 4, 29 |
+| [Cost optimization cheatsheet](cost-optimization.md) | The token-cost order of operations, with guards | Ch. 31 |
 
 ## Standing conventions
 
