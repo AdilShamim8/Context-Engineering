@@ -8,6 +8,8 @@ Guided, verifiable exercises tied to chapters. Every lab is deterministic and of
 | [Lab 07 — Chunking and Retrieval Experiments](lab-07-chunking-and-retrieval/) | ~45 min | 7, 8 | Parameter effects made predictable: size, boundaries, vocabulary, fusion |
 | [Lab 13 — Ordering and Compression Under Budget](lab-13-ordering-and-compression/) | ~50 min | 13, 14 | Mechanical position loss; compression beating truncation on the same budget |
 | [Lab 17 — Memory Conflicts, Supersession, and Expiry](lab-17-memory-conflicts/) | ~40 min | 17, 18 | Corrections, audit trails, and TTL reapers, with a runnable harness |
+| [Lab 24 — Screening, Wrapping, and Redaction](lab-24-security-screening/) | ~35 min | 24, 25 | The three security stages, run against a synthetic attack corpus |
+| [Lab 27 — Writing Golden Cases That Bite](lab-27-golden-suite/) | ~40 min | 27, 28 | Assertion design against hand-written answers — no model involved |
 
 ## Chapter-embedded labs
 
