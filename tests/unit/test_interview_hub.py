@@ -19,7 +19,7 @@ CHEATSHEETS = REPO_ROOT / "cheatsheets"
 class InterviewHubTests(unittest.TestCase):
     def test_layout_table_lists_every_hub_file(self) -> None:
         readme = (HUB / "README.md").read_text(encoding="utf-8")
-        registered = set(re.findall(r"\[([a-z-]+\.md)\]\(\1\)", readme))
+        registered = set(re.findall(r"\[([a-z0-9-]+\.md)\]\(\1\)", readme))
         on_disk = {p.name for p in HUB.glob("*.md")} - {"README.md"}
         self.assertEqual(
             registered,
