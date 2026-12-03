@@ -67,6 +67,9 @@ If you can walk an interviewer through what each command prints — and why the 
 | [reading-list.md](reading-list.md) | The guided reading order through the references, annotated |
 | [flashcards-deck-g.md](flashcards-deck-g.md) | Deck G: coding-screen and take-home reflexes (20 cards) |
 | [flashcards-deck-h.md](flashcards-deck-h.md) | Deck H: symptom-to-fix diagnosis speed round (15 cards) |
+| [salary-negotiation.md](salary-negotiation.md) | Reading context-engineering offers; anchoring with artifacts |
+| [portfolio-guide.md](portfolio-guide.md) | Presenting this repo to employers: claims, demo, boundaries |
+| [manager-round.md](manager-round.md) | Manager, product, and cross-functional rounds |
 
 ## Standing rule
 
