@@ -8,6 +8,8 @@
 | [Retrieval cheatsheet](retrieval.md) | Chunking, BM25 vs. embeddings, filters vs. rerank, freshness | Ch. 5–9 |
 | [Security cheatsheet](security.md) | Injection layers, trust rules, redaction, fail-closed | Ch. 24–26 |
 | [Evaluation cheatsheet](evaluation.md) | Golden categories, ablation, traces, metrics that lie | Ch. 27–29 |
+| [Assembly and ordering cheatsheet](assembly-ordering.md) | Position rules, strategy table, labeling | Ch. 3, 13 |
+| [Memory and agents cheatsheet](memory-agents.md) | Windowing, memory policies, per-step assembly, tool rules | Ch. 17–22 |
 
 ## Standing conventions
 
