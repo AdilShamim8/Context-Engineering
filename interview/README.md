@@ -61,6 +61,7 @@ If you can walk an interviewer through what each command prints — and why the 
 | [scenarios-security.md](scenarios-security.md) | Ten security and governance scenarios |
 | [scenarios-memory-agents.md](scenarios-memory-agents.md) | Ten memory, history, and agent scenarios |
 | [final-48-hours.md](final-48-hours.md) | The last-two-days protocol: consolidate, don't acquire |
+| [glossary-quiz.md](glossary-quiz.md) | All 60 glossary terms as two-minute definition prompts |
 
 ## Standing rule
 
