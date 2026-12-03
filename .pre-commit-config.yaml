@@ -1,0 +1,30 @@
+# Pre-commit hooks for the Context-Engineering repository.
+# Install once:  pip install pre-commit && pre-commit install
+# Run manually:  pre-commit run --all-files
+#
+# The hooks mirror CI: tests stay in CI/pytest (too slow for pre-commit),
+# while the fast integrity checks run on every commit.
+
+repos:
+  - repo: local
+    hooks:
+      - id: check-links
+        name: internal markdown links resolve
+        entry: python3 scripts/check_links.py
+        language: system
+        pass_filenames: false
+        types: [markdown]
+
+      - id: check-curriculum
+        name: curriculum map matches disk
+        entry: python3 scripts/check_curriculum.py
+        language: system
+        pass_filenames: false
+        files: ^(CURRICULUM\.md|chapters/)
+
+      - id: no-secrets
+        name: no credential-shaped strings in the diff
+        entry: bash -c 'git diff --cached | grep -nE "(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})" && { echo "credential-shaped string staged — remove it"; exit 1; } || true'
+        language: system
+        pass_filenames: false
+        always_run: true
