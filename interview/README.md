@@ -50,6 +50,7 @@ If you can walk an interviewer through what each command prints — and why the 
 | [coding-challenges.md](coding-challenges.md) | Seven take-home-style coding problems with grading criteria |
 | [mock-interview.md](mock-interview.md) | A 60-minute self-administered mock with grading rubric |
 | [flashcards.md](flashcards.md) | Rapid-recall Q/A pairs for the last 48 hours |
+| [spaced-repetition.md](spaced-repetition.md) | A 30-day retrieval-practice schedule over the decks |
 | [study-plans.md](study-plans.md) | 1-day, 1-week, and 1-month schedules |
 
 ## Standing rule
