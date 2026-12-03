@@ -14,7 +14,7 @@ requires-python = ">=3.10"
 [project.optional-dependencies]
 # Nothing here is required for the curriculum. Adapters (exact tokenizers,
 # embedding providers) are optional and isolated behind library interfaces.
-dev = ["pytest>=7.0"]
+dev = ["pytest>=9.2.0"]
 
 [project.scripts]
 context-engineering = "context_engineering.cli:main"
