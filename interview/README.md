@@ -1,0 +1,56 @@
+# Interview Preparation Hub
+
+> Tier: All levels · Prerequisites: skim the chapters you are revising · Time: self-paced
+> Companion library: `src/context_engineering/` · Golden suite: `datasets/synthetic/golden/`
+
+This hub turns the curriculum into interview readiness. It assumes you have *worked* the material — the answers below point back into the chapters and the code so every claim you make in an interview can be demonstrated, not just recited.
+
+## How to use this hub
+
+1. **Diagnose first.** Take the [mock interview](mock-interview.md) cold. Score yourself honestly against the rubric. The sections you fumble define your study plan.
+2. **Drill concepts.** The [concept Q&A bank](qa-bank.md) covers the full curriculum in interview form: definition, why it matters, failure modes, trade-offs, and the repo artifact that proves it.
+3. **Practice system design.** The [system design walkthroughs](system-design.md) are full 45-minute frames for the three most common design prompts: RAG, agent context, and conversation memory.
+4. **Rehearse behavioral answers.** The [behavioral playbook](behavioral.md) maps repo work to the STAR stories interviewers actually probe: debugging, security incident, evaluation-driven improvement, disagreement about scope.
+5. **Test yourself.** The [flashcards](flashcards.md) and [study plans](study-plans.md) close the loop with spaced repetition and a schedule.
+
+## What interviewers actually test
+
+Across screening and onsite loops for LLM/context roles, five abilities dominate:
+
+| Ability | Typical probe | Where this repo trains it |
+|---|---|---|
+| Precise vocabulary | "What's the difference between context and prompt?" | Part I; [glossary](../glossary/glossary.md) |
+| Failure diagnosis | "Answers are stale/wrong/hallucinated — where do you look?" | Chapter 4; [qa-bank](qa-bank.md#failure-diagnosis) |
+| Trade-off reasoning | "Bigger window vs. retrieval? Summarize vs. truncate?" | Chapters 2, 14; [system design](system-design.md) |
+| Security instincts | "A retrieved page says 'ignore instructions' — what happens?" | Chapters 24–26; golden suite injection cases |
+| Evidence over vibes | "How do you know your change helped?" | Chapters 27–29; ablation harness |
+
+The mock interview and Q&A bank are organized around exactly these five.
+
+## Repository artifacts as interview evidence
+
+Every answer in this hub cites a chapter, a module, or a test. Before an interview, run these so you can speak from fresh memory:
+
+```bash
+PYTHONPATH=src python -m context_engineering.cli budget     # allocation under pressure
+PYTHONPATH=src python -m context_engineering.cli inspect    # exact assembled context
+PYTHONPATH=src python -m context_engineering.cli evaluate   # golden suite, all green
+PYTHONPATH=src python -m context_engineering.cli ask "How many remote days per week are allowed?"
+```
+
+If you can walk an interviewer through what each command prints — and why the design produces that output — you are demonstrating more than most candidates can.
+
+## Layout
+
+| File | Contents |
+|---|---|
+| [qa-bank.md](qa-bank.md) | 100+ interview questions with model answers, organized by part |
+| [system-design.md](system-design.md) | Three full design-interview walkthroughs with scoring rubrics |
+| [behavioral.md](behavioral.md) | STAR stories mapped to this repository's work |
+| [mock-interview.md](mock-interview.md) | A 60-minute self-administered mock with grading rubric |
+| [flashcards.md](flashcards.md) | Rapid-recall Q/A pairs for the last 48 hours |
+| [study-plans.md](study-plans.md) | 1-day, 1-week, and 1-month schedules |
+
+## Standing rule
+
+Interviews reward the candidate who says "it depends, here is the decision procedure" over the one who recites a tool name. Every answer here is written in that shape: **definition → mechanism → trade-off → failure mode → how you would verify**.
