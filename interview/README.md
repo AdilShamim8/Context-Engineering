@@ -48,6 +48,7 @@ If you can walk an interviewer through what each command prints — and why the 
 | [system-design.md](system-design.md) | Three full design-interview walkthroughs with scoring rubrics |
 | [behavioral.md](behavioral.md) | STAR stories mapped to this repository's work |
 | [coding-challenges.md](coding-challenges.md) | Seven take-home-style coding problems with grading criteria |
+| [take-home-guide.md](take-home-guide.md) | The take-home playbook: scope, README template, defense prep |
 | [mock-interview.md](mock-interview.md) | A 60-minute self-administered mock with grading rubric |
 | [flashcards.md](flashcards.md) | Rapid-recall Q/A pairs for the last 48 hours |
 | [spaced-repetition.md](spaced-repetition.md) | A 30-day retrieval-practice schedule over the decks |
