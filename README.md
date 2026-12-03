@@ -8,11 +8,13 @@ Context Engineering is more than prompt writing. Prompts are one component of co
 
 - **A curriculum** — 39 chapters in 10 parts, from orientation to capstone ([`CURRICULUM.md`](CURRICULUM.md)).
 - **Detailed chapter notes** — concepts, diagrams, worked examples, exercises, mastery checklists (`chapters/`).
+- **An interview preparation hub** — 42-question Q&A bank, three system-design walkthroughs, behavioral playbook, self-administered mock with rubric, 68 flashcards, and study plans (`interview/`).
+- **Cheatsheets** — one-page decision references for budgets, retrieval, security, and evaluation (`cheatsheets/`).
 - **A reference library** — a first-principles, standard-library-only Python implementation of core components: token estimation, context assembly, budgeting, chunking, retrieval, memory, security screening, evaluation (`src/context_engineering/`).
 - **Hands-on labs** — 7 guided labs with solutions (`labs/`).
 - **A project portfolio** — 9 projects from beginner to capstone, all runnable locally without paid APIs (`projects/`).
 - **A synthetic dataset** — the fictional *Nimbus Dynamics* corporate knowledge base, which evolves across the entire curriculum (`datasets/synthetic/`).
-- **A test suite** — unit, integration, and evaluation tests, all deterministic (`tests/`).
+- **A test suite** — unit, integration, and evaluation tests, all deterministic (`tests/`), run on every push by CI (`.github/workflows/ci.yml`).
 
 ## Quick start
 
@@ -67,9 +69,12 @@ Context-Engineering/
 ├── CURRICULUM.md          ← full curriculum specification
 ├── ROADMAP.md             ← status and maintenance decisions
 ├── CONTRIBUTING.md         ← how to contribute
+├── CODE_OF_CONDUCT.md     ← community standards
 ├── SECURITY.md            ← security policy
 ├── docs/                  ← getting started, prerequisites, guides, audit
 ├── chapters/              ← chapter notes, organized by part
+├── interview/             ← interview prep: Q&A bank, design, behavioral, mocks, flashcards
+├── cheatsheets/           ← one-page decision references
 ├── labs/                  ← guided labs with solutions
 ├── projects/              ← portfolio projects (beginner → capstone)
 ├── src/context_engineering/ ← the reference library
@@ -77,8 +82,12 @@ Context-Engineering/
 ├── datasets/synthetic/    ← the Nimbus Dynamics corpus (fictional)
 ├── glossary/              ← terminology
 ├── references/            ← curated sources with review dates
-└── scripts/               ← maintenance helpers
+└── scripts/               ← maintenance helpers (link + curriculum checks)
 ```
+
+## Preparing for interviews
+
+The [`interview/`](interview/README.md) hub converts the curriculum into interview readiness: a [42-question concept bank](interview/qa-bank.md) with model answers grounded in this repo's code, [three system-design walkthroughs](interview/system-design.md) with scoring rubrics, a [behavioral playbook](interview/behavioral.md) of STAR stories, a [self-administered mock](interview/mock-interview.md), [flashcards](interview/flashcards.md) for the final 48 hours, and [study plans](interview/study-plans.md) from one day to one month. The [`cheatsheets/`](cheatsheets/README.md) compress each part into one-page decision references for fast revision.
 
 ## Companion repositories
 
@@ -95,5 +104,6 @@ Engineers and technical learners who want to move beyond prompt tricks and build
 ## Contributing, security, and license
 
 - Contributions: [`CONTRIBUTING.md`](CONTRIBUTING.md)
+- Community standards: [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)
 - Reporting security issues: [`SECURITY.md`](SECURITY.md)
 - **License: not yet chosen.** No license file exists; choosing one is an owner decision (see `docs/audit/2026-10-20-audit.md`). Until then, default copyright applies.
