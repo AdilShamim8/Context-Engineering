@@ -7,6 +7,7 @@ Guided, verifiable exercises tied to chapters. Every lab is deterministic and of
 | [Lab 00 — First Context Experiment](lab-00-first-context-experiment/) | ~30 min | 0.3 | The thesis observed: context determines the answer, including confident-and-stale |
 | [Lab 07 — Chunking and Retrieval Experiments](lab-07-chunking-and-retrieval/) | ~45 min | 7, 8 | Parameter effects made predictable: size, boundaries, vocabulary, fusion |
 | [Lab 13 — Ordering and Compression Under Budget](lab-13-ordering-and-compression/) | ~50 min | 13, 14 | Mechanical position loss; compression beating truncation on the same budget |
+| [Lab 17 — Memory Conflicts, Supersession, and Expiry](lab-17-memory-conflicts/) | ~40 min | 17, 18 | Corrections, audit trails, and TTL reapers, with a runnable harness |
 
 ## Chapter-embedded labs
 
