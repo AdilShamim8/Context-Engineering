@@ -66,6 +66,7 @@ If you can walk an interviewer through what each command prints — and why the 
 | [exercise-bank-2.md](exercise-bank-2.md) | 15 practice problems, Parts IV–IX, ending in the capstone defense drill |
 | [reading-list.md](reading-list.md) | The guided reading order through the references, annotated |
 | [flashcards-deck-g.md](flashcards-deck-g.md) | Deck G: coding-screen and take-home reflexes (20 cards) |
+| [flashcards-deck-h.md](flashcards-deck-h.md) | Deck H: symptom-to-fix diagnosis speed round (15 cards) |
 
 ## Standing rule
 
