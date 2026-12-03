@@ -10,6 +10,9 @@
 | [Evaluation cheatsheet](evaluation.md) | Golden categories, ablation, traces, metrics that lie | Ch. 27–29 |
 | [Assembly and ordering cheatsheet](assembly-ordering.md) | Position rules, strategy table, labeling | Ch. 3, 13 |
 | [Memory and agents cheatsheet](memory-agents.md) | Windowing, memory policies, per-step assembly, tool rules | Ch. 17–22 |
+| [Pipeline and reliability cheatsheet](pipeline-reliability.md) | Stage defect homes, degradation ladder, failure rules | Ch. 10, 30 |
+| [Multimodal cheatsheet](multimodal.md) | Per-modality budgets, proxies, channel injection | Ch. 23 |
+| [Governance cheatsheet](governance.md) | Governed artifacts, change management, audit posture | Ch. 26 |
 
 ## Standing conventions
 
