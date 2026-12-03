@@ -25,12 +25,19 @@ Thank you for considering a contribution. This repository is a learning environm
 4. Open a pull request describing what the change teaches or fixes and how you verified it.
 
 ```bash
-# Checks before every commit
+# Checks before every commit (or just: make all-checks)
 python -m unittest discover
+python scripts/check_links.py
+python scripts/check_curriculum.py
 
 # Optional: quick CLI smoke test
 python -m context_engineering.cli --help
 ```
+
+Optional but recommended: install the repository's pre-commit hooks once
+(`pip install pre-commit && pre-commit install`) and the link check, the
+curriculum check, and the credential scan run automatically on every commit —
+the same checks CI enforces on pull requests, caught before the push.
 
 ## Documentation conventions
 
