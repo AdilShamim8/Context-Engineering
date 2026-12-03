@@ -1,0 +1,24 @@
+version: 2
+updates:
+  # GitHub Actions workflow dependencies (actions/checkout, setup-python, ...)
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "ci"
+    labels:
+      - dependencies
+      - ci
+
+  # Python packaging metadata (pyproject.toml dev extras)
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "build"
+    labels:
+      - dependencies
+    # Runtime dependencies are intentionally zero (standard library only);
+    # this only tracks the dev extras (pytest) and build tooling.
