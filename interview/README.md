@@ -44,9 +44,10 @@ If you can walk an interviewer through what each command prints — and why the 
 
 | File | Contents |
 |---|---|
-| [qa-bank.md](qa-bank.md) | 100+ interview questions with model answers, organized by part |
+| [qa-bank.md](qa-bank.md) | 42 questions + rapid-fire with model answers, organized by part |
 | [system-design.md](system-design.md) | Three full design-interview walkthroughs with scoring rubrics |
 | [behavioral.md](behavioral.md) | STAR stories mapped to this repository's work |
+| [coding-challenges.md](coding-challenges.md) | Seven take-home-style coding problems with grading criteria |
 | [mock-interview.md](mock-interview.md) | A 60-minute self-administered mock with grading rubric |
 | [flashcards.md](flashcards.md) | Rapid-recall Q/A pairs for the last 48 hours |
 | [study-plans.md](study-plans.md) | 1-day, 1-week, and 1-month schedules |
