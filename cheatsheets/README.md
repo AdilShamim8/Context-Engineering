@@ -13,6 +13,7 @@
 | [Pipeline and reliability cheatsheet](pipeline-reliability.md) | Stage defect homes, degradation ladder, failure rules | Ch. 10, 30 |
 | [Multimodal cheatsheet](multimodal.md) | Per-modality budgets, proxies, channel injection | Ch. 23 |
 | [Governance cheatsheet](governance.md) | Governed artifacts, change management, audit posture | Ch. 26 |
+| [Debugging cheatsheet](debugging.md) | Wrong-answer → fixed-stage procedure | Ch. 4, 29 |
 
 ## Standing conventions
 
