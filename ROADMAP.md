@@ -2,7 +2,7 @@
 
 This file tracks what exists, what is planned, and what comes next. The curriculum itself is specified in [`CURRICULUM.md`](CURRICULUM.md); this page records execution status and maintenance decisions.
 
-## Current status (updated 2026-10-20)
+## Current status (updated 2026-12-03)
 
 | Area | Contents | Status |
 |---|---|---|
@@ -18,6 +18,11 @@ This file tracks what exists, what is planned, and what comes next. The curricul
 | Part IX — Capstone | Chapters 34–39, knowledge assistant application, project portfolio | Complete |
 | Projects | Beginner (2), intermediate (3), advanced (3), capstone (1+) | Complete |
 | Labs | 3 standalone labs + chapter-embedded lab work across Parts II–VI | Complete |
+| Interview prep | `interview/`: Q&A bank (42 questions), 3 system-design walkthroughs, behavioral playbook, mock with rubric, 68 flashcards, study plans | Complete |
+| Cheatsheets | `cheatsheets/`: token/budget, retrieval, security, evaluation decision sheets | Complete |
+| CI | `.github/workflows/ci.yml`: tests (Python 3.10–3.13), link check, curriculum check, packaging sanity | Complete |
+| Maintenance scripts | `scripts/`: `check_links.py`, `check_curriculum.py` | Complete |
+| Community | Issue templates (bug, feature), PR template, code of conduct | Complete |
 
 ## Deliberate scope decisions
 
@@ -32,8 +37,8 @@ Ordered by learning value; each is a self-contained contribution:
 
 1. **Model-backed exercise pack** — an optional module wiring the deterministic responder's interface to a real provider behind the existing boundary, so the same labs can run against a live model.
 2. **Semantic retrieval adapter** — implement the `EmbeddingProvider` interface with a local embedding model and rerun Part II labs to compare lexical vs. semantic retrieval on the same corpus.
-3. **CI workflow** — run the test suite on push once the owner chooses a supported runner configuration.
-4. **Deep-dive chapter expansions** — community-contributed worked examples per chapter (see `CONTRIBUTING.md`).
+3. **Deep-dive chapter expansions** — community-contributed worked examples per chapter (see `CONTRIBUTING.md`).
+4. **Interview hub growth** — more design prompts (fine-tuning vs. RAG cost modeling, multi-tenant isolation), a spaced-repetition export for the flashcards, and company-specific question pools as they are collected.
 5. **License decision** — owner action item; unblocks broad reuse.
 
 ## Maintenance policy
