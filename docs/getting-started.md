@@ -48,6 +48,8 @@ The repository's first experiment demonstrates the core thesis of the whole curr
 
 ```bash
 python labs/lab-00-first-context-experiment/experiment.py
+# or, equivalently, through the CLI's lab runner:
+# PYTHONPATH=src python -m context_engineering.cli labs lab-00-first-context-experiment
 ```
 
 You will see the same question answered three ways as the available context changes:
