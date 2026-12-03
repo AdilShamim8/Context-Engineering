@@ -1,14 +1,14 @@
 # Project Portfolio
 
-Nine projects, ordered by difficulty, each with an objective, architecture, requirements, deliverables, and evaluation criteria. All run offline on the synthetic corpus. Projects are *where the curriculum pays off*: every chapter's ideas converge into an artifact you can explain and defend.
+Eleven projects, ordered by difficulty, each with an objective, architecture, requirements, deliverables, and evaluation criteria. All run offline on the synthetic corpus. Projects are *where the curriculum pays off*: every chapter's ideas converge into an artifact you can explain and defend.
 
 ## Difficulty tiers
 
 | Tier | Projects | Prerequisites |
 |---|---|---|
 | Beginner | [Context Budget Explorer](beginner/context-budget-explorer/README.md) · [Context Inspector](beginner/context-inspector/README.md) | Parts I–III |
-| Intermediate | [Document Context Pipeline](intermediate/document-context-pipeline/README.md) · [Retrieval & Assembly Engine](intermediate/retrieval-assembly-engine/README.md) · [Conversation & Memory Manager](intermediate/conversation-memory-manager/README.md) | Parts II–IV |
-| Advanced | [Evidence & Source Manager](advanced/evidence-source-manager/README.md) · [Security Test Laboratory](advanced/security-test-lab/README.md) · [Context Evaluation Harness](advanced/context-evaluation-harness/README.md) · [Multi-Step Context Orchestrator](advanced/multi-step-orchestrator/README.md) | Parts V–VIII |
+| Intermediate | [Document Context Pipeline](intermediate/document-context-pipeline/README.md) · [Retrieval & Assembly Engine](intermediate/retrieval-assembly-engine/README.md) · [Conversation & Memory Manager](intermediate/conversation-memory-manager/README.md) · [Cost & Latency Auditor](intermediate/cost-and-latency-auditor/README.md) | Parts II–IV, VII–VIII |
+| Advanced | [Evidence & Source Manager](advanced/evidence-source-manager/README.md) · [Security Test Laboratory](advanced/security-test-lab/README.md) · [Context Evaluation Harness](advanced/context-evaluation-harness/README.md) · [Multi-Step Context Orchestrator](advanced/multi-step-orchestrator/README.md) · [Multi-Tenant Isolation Lab](advanced/multi-tenant-isolation-lab/README.md) | Parts V–VIII |
 | Capstone | [Context-Aware Knowledge Assistant](capstone/knowledge-assistant/README.md) | All parts |
 
 ## How to work through a project
