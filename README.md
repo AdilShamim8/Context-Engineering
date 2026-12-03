@@ -8,11 +8,11 @@ Context Engineering is more than prompt writing. Prompts are one component of co
 
 - **A curriculum** — 39 chapters in 10 parts, from orientation to capstone ([`CURRICULUM.md`](CURRICULUM.md)).
 - **Detailed chapter notes** — concepts, diagrams, worked examples, exercises, mastery checklists (`chapters/`).
-- **An interview preparation hub** — 42-question Q&A bank, three system-design walkthroughs, behavioral playbook, self-administered mock with rubric, 68 flashcards, and study plans (`interview/`).
-- **Cheatsheets** — one-page decision references for budgets, retrieval, security, and evaluation (`cheatsheets/`).
+- **An interview preparation hub** — 23 files: Q&A bank, question pool, 8 design prompts, 2 behavioral banks, 40 scenarios, coding challenges, take-home guide, 3 flashcard decks, mock, study plans, and role matrix (`interview/`).
+- **Cheatsheets** — twelve one-page decision references from budgets to metrics (`cheatsheets/`).
 - **A reference library** — a first-principles, standard-library-only Python implementation of core components: token estimation, context assembly, budgeting, chunking, retrieval, memory, security screening, evaluation (`src/context_engineering/`).
-- **Hands-on labs** — 7 guided labs with solutions (`labs/`).
-- **A project portfolio** — 9 projects from beginner to capstone, all runnable locally without paid APIs (`projects/`).
+- **Hands-on labs** — 7 guided labs, five with runnable experiment harnesses, plus a `labs` CLI runner (`labs/`).
+- **A project portfolio** — 11 projects from beginner to capstone, all runnable locally without paid APIs (`projects/`).
 - **A synthetic dataset** — the fictional *Nimbus Dynamics* corporate knowledge base, which evolves across the entire curriculum (`datasets/synthetic/`).
 - **A test suite** — unit, integration, and evaluation tests, all deterministic (`tests/`), run on every push by CI (`.github/workflows/ci.yml`).
 
