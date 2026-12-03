@@ -26,11 +26,23 @@ Curated sources used and cited by the curriculum. Each entry carries the date it
   https://arxiv.org/abs/2005.11401
   Used for: the original RAG formulation (Chapter 7 background). Reviewed 2026-10-20.
 
+- **Gao et al. — *Retrieval-Augmented Generation for Large Language Models: A Survey*** (2023)
+  https://arxiv.org/abs/2312.10997
+  Used for: the pre-LLM → post-LLM RAG taxonomy (Naive/Advanced/Modular) that Chapter 7's escalation ladder mirrors. Reviewed 2026-12-03.
+
 ## Retrieval foundations
 
 - **Robertson & Zaragoza — *The Probabilistic Relevance Framework: BM25 and Beyond***
   (Foundations and Trends in IR, 2014; origins in 1990s)
   Used for: the BM25 ranking function implemented in `retrieval.py` (k1, b parameters). Reviewed 2026-10-20.
+
+- **Cormack, Clarke & Buettcher — *Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods*** (SIGIR 2009)
+  https://dl.acm.org/doi/10.1145/1571941.1572114
+  Used for: the RRF fusion implemented in `retrieval.py` (the 1/(k+rank) formulation, k=60 default). Reviewed 2026-12-03.
+
+- **Karpukhin et al. — *Dense Passage Retrieval for Open-Domain Question Answering*** (2020)
+  https://arxiv.org/abs/2004.04906
+  Used for: the dense-retrieval contrast that grounds Chapter 7's lexical-vs-semantic trade-off discussion and the `EmbeddingProvider` boundary. Reviewed 2026-12-03.
 
 - **Carbonell & Goldstein — *The Use of MMR, Habit-Based Diversity, and Re-Ranking*** (SIGIR 1998)
   Used for: maximal marginal relevance, the diversity principle in `selection.py`. Reviewed 2026-10-20.
