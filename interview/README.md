@@ -62,6 +62,10 @@ If you can walk an interviewer through what each command prints — and why the 
 | [scenarios-memory-agents.md](scenarios-memory-agents.md) | Ten memory, history, and agent scenarios |
 | [final-48-hours.md](final-48-hours.md) | The last-two-days protocol: consolidate, don't acquire |
 | [glossary-quiz.md](glossary-quiz.md) | All 60 glossary terms as two-minute definition prompts |
+| [exercise-bank-1.md](exercise-bank-1.md) | 15 practice problems, Parts I–III, resolving to repo artifacts |
+| [exercise-bank-2.md](exercise-bank-2.md) | 15 practice problems, Parts IV–IX, ending in the capstone defense drill |
+| [reading-list.md](reading-list.md) | The guided reading order through the references, annotated |
+| [flashcards-deck-g.md](flashcards-deck-g.md) | Deck G: coding-screen and take-home reflexes (20 cards) |
 
 ## Standing rule
 
