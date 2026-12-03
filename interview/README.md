@@ -46,6 +46,7 @@ If you can walk an interviewer through what each command prints — and why the 
 |---|---|
 | [qa-bank.md](qa-bank.md) | 42 questions + rapid-fire with model answers, organized by part |
 | [question-pool.md](question-pool.md) | 60 drill questions without answers, for honest self-testing |
+| [chapter-map.md](chapter-map.md) | Which chapter answers which interview question |
 | [system-design.md](system-design.md) | Three full design-interview walkthroughs with scoring rubrics |
 | [behavioral.md](behavioral.md) | STAR stories mapped to this repository's work |
 | [coding-challenges.md](coding-challenges.md) | Seven take-home-style coding problems with grading criteria |
