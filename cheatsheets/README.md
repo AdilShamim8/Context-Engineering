@@ -15,6 +15,7 @@
 | [Governance cheatsheet](governance.md) | Governed artifacts, change management, audit posture | Ch. 26 |
 | [Debugging cheatsheet](debugging.md) | Wrong-answer → fixed-stage procedure | Ch. 4, 29 |
 | [Cost optimization cheatsheet](cost-optimization.md) | The token-cost order of operations, with guards | Ch. 31 |
+| [Metrics that matter](metrics-that-matter.md) | Honest measurement: blind spots and guard pairs | Ch. 27–29 |
 
 ## Standing conventions
 
