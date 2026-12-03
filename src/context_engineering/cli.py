@@ -114,6 +114,45 @@ def _resolve_repo_path(relative: str) -> str:
     return relative
 
 
+def _labs_root() -> str:
+    """Locate the labs/ directory relative to this package (repo checkout)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    return os.path.normpath(os.path.join(here, "..", "..", "labs"))
+
+
+def cmd_labs(args) -> int:
+    """List lab harnesses, or run one in a fresh interpreter."""
+    labs_root = _labs_root()
+    if not os.path.isdir(labs_root):
+        print(f"Labs directory not found (looked at {labs_root})", file=sys.stderr)
+        return 1
+
+    harnesses = sorted(
+        entry.name
+        for entry in os.scandir(labs_root)
+        if entry.is_dir() and os.path.isfile(os.path.join(entry.path, "experiment.py"))
+    )
+
+    if args.list or not args.lab:
+        print("Available lab harnesses (run with: labs <name>):")
+        for name in harnesses:
+            print(f"  {name}  (labs/{name}/experiment.py)")
+        return 0
+
+    if args.lab not in harnesses:
+        print(
+            f"Unknown lab {args.lab!r}. Use --list to see available labs.",
+            file=sys.stderr,
+        )
+        return 2
+
+    script = os.path.join(labs_root, args.lab, "experiment.py")
+    import subprocess
+
+    completed = subprocess.run([sys.executable, script], cwd=_labs_root() and os.getcwd())
+    return completed.returncode
+
+
 def cmd_ask(args) -> int:
     from .apps.knowledge_assistant import answer_question
     from .corpus import default_corpus_dir
@@ -200,6 +239,15 @@ def build_parser() -> argparse.ArgumentParser:
     p_evaluate.add_argument("--suite", default=None,
                             help="Path to a golden case JSON file (default: the repository suite)")
     p_evaluate.set_defaults(func=cmd_evaluate)
+
+    p_labs = sub.add_parser(
+        "labs", help="List the lab harnesses, or run one by its directory name"
+    )
+    p_labs.add_argument("lab", nargs="?", default=None,
+                        help="Lab directory name to run (e.g. lab-00-first-context-experiment)")
+    p_labs.add_argument("--list", action="store_true",
+                        help="List available lab harnesses and exit")
+    p_labs.set_defaults(func=cmd_labs)
 
     return parser
 
