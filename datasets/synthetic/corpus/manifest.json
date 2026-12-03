@@ -124,6 +124,16 @@
       "access": "restricted:security-team",
       "owner": "security-team",
       "synthetic_injection": false
+    },
+    {
+      "id": "finance-travel-policy",
+      "file": "finance-travel-policy.md",
+      "title": "Travel and Expense Policy",
+      "version": "4",
+      "effective_date": "2026-10-01",
+      "access": "internal",
+      "owner": "finance",
+      "synthetic_injection": false
     }
   ]
 }
