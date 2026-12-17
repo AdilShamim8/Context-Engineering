@@ -2,6 +2,20 @@
 
 All notable changes to this repository are documented here. Dates are ISO. Each entry links the area it touched.
 
+## 2026-12-17 — the next-generation upgrade (branch: feat/context-engineering-next-generation)
+
+- **Fixed** citation validation: exact canonical ID matching replaces substring identity; fabricated, duplicate, ambiguous, and cross-tenant citation IDs are detected; abstention is an explicit contract (`citations.py`, `test_citations.py`).
+- **Added** component metrics: P@K, R@K, hit rate, MRR, nDCG@K, unauthorized count; context-level coverage/redundancy/utilization (`metrics.py`).
+- **Added** dense + hybrid retrieval: EmbeddingProvider interface, deterministic synthetic provider, cosine index, cached provider, RRF fusion with the lexical baseline (`embeddings.py`).
+- **Added** the Agent Skills system: discovery, frontmatter validation, traced selection, budgeted progressive disclosure, path confinement, and six example skills (`skills.py`, `skills/`).
+- **Added** the context failure laboratory: twelve failure modes as deterministic fixtures (`failures.py`) with a runnable lab.
+- **Added** the DSPy track: signature spec, deterministic program, leakage-refusing splits, opt-in live path — live results NOT RUN by design (`adapters/dspy_track.py`, `docs/advanced-tracks/dspy.md`).
+- **Added** the sharded-search simulator: partition, scatter/gather, global merge, visible partial failure (`sharded.py`).
+- **Added** labs: failure laboratory, retrieval metrics comparison, sharded retrieval (all registered in the CLI).
+- **Added** interview material: DSPy, retrieval-at-scale, agent-skills Q&A; six new design cases.
+- **Added** docs: learning routes, CLI tour (prior), architecture (prior), source-to-artifact matrix, books access statement.
+- **Tests** 212 → 324 (plus subtests), all offline and deterministic.
+
 ## 2026-12-03 (session 2)
 
 - **Added** 5 new labs (17, 24, 27 + runnable harnesses for 07 and 13) and a `labs` CLI subcommand with tests.
