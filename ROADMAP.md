@@ -24,6 +24,10 @@ This file tracks what exists, what is planned, and what comes next. The curricul
 | Maintenance scripts | `scripts/`: `check_links.py`, `check_curriculum.py` | Complete |
 | Community | Issue templates (bug, feature), PR template, code of conduct | Complete |
 
+## Upgrade: context-engineering-next-generation (2026-12-17)
+
+Tracked in `docs/audit/context-engineering-upgrade.md`; branch `feat/context-engineering-next-generation`. Implemented: canonical citation validation (fix), retrieval + context metrics, dense/hybrid retrieval behind an EmbeddingProvider, Agent Skills registry with security fixtures, the context failure laboratory, the sharded-search simulator, the optional DSPy track (offline-first, live results NOT RUN), three new labs, interview expansion, learning routes, and the source-to-artifact matrix. Test suite: 212 → 324+ tests, all deterministic and offline.
+
 ## Deliberate scope decisions
 
 1. **No license yet.** A license is a legal decision that belongs to the repository owner and is not added silently (see `docs/audit/2026-10-20-audit.md`). MIT or Apache-2.0 are common choices for educational code. Until resolved, others have no formal permission to reuse the content.
