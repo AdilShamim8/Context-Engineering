@@ -73,6 +73,10 @@ If you can walk an interviewer through what each command prints — and why the 
 | [portfolio-guide.md](portfolio-guide.md) | Presenting this repo to employers: claims, demo, boundaries |
 | [manager-round.md](manager-round.md) | Manager, product, and cross-functional rounds |
 | [role-matrix.md](role-matrix.md) | What each interview type weights, and typical loop shapes |
+| [qa-dspy-optimization.md](qa-dspy-optimization.md) | DSPy and program optimization: signatures, optimizers, leakage |
+| [qa-retrieval-scale.md](qa-retrieval-scale.md) | Search at scale: inverted indexes, sharding, ANN, freshness |
+| [qa-agent-skills.md](qa-agent-skills.md) | Skills vs. tools vs. MCP vs. subagents; progressive disclosure security |
+| [design-cases-2.md](design-cases-2.md) | Six new design cases with trade-off tables and solution outlines |
 
 ## Standing rule
 
