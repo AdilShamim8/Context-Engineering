@@ -12,6 +12,7 @@ Guided, verifiable exercises tied to chapters. Every lab is deterministic and of
 | [Lab 27 — Writing Golden Cases That Bite](lab-27-golden-suite/) | ~40 min | 27, 28 | Assertion design against hand-written answers — no model involved |
 | [Lab — The Context Failure Laboratory](lab-failure-laboratory/) | ~45 min | 2–26 (by failure) | All twelve failure modes as runnable fixtures with mitigations |
 | [Lab — Retrieval Metrics and Configuration Comparison](lab-retrieval-metrics/) | ~40 min | 7, 8, 27 | BM25 vs synthetic dense vs hybrid on fixed relevance fixtures |
+| [Lab — Sharded Retrieval and Partial Failure](lab-sharded-retrieval/) | ~35 min | 8, 9, 30 | Scatter/gather, global merge, visible shard degradation |
 
 ## Chapter-embedded labs
 
