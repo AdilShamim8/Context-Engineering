@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context Engineering — Learning Experience</title>
+<style>
+  :root { --ink:#1a2332; --soft:#5b6b7f; --line:#dde4ec; --bg:#f7f9fb; --accent:#0f6b5f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.65 Georgia, 'Times New Roman', serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px 64px; }
+  header { border-bottom: 2px solid var(--ink); padding: 48px 0 24px; margin-bottom: 32px; }
+  h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); margin: 0 0 10px; line-height: 1.15; }
+  .sub { color: var(--soft); font-size: 1.05rem; max-width: 46em; }
+  h2 { font-size: 1.35rem; margin: 40px 0 12px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  h3 { font-size: 1.05rem; margin: 24px 0 6px; color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: .92rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { border-bottom: 2px solid var(--ink); }
+  code, .mono { font-family: 'SF Mono', Consolas, monospace; font-size: .88em; background: #eef2f6; padding: 1px 5px; border-radius: 3px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 14px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+  .card b { display: block; margin-bottom: 4px; }
+  .card span { color: var(--soft); font-size: .92rem; }
+  .budget { background:#fff; border:1px solid var(--line); border-radius:8px; padding:18px; margin-top:14px; }
+  .bar { display:flex; height: 34px; border-radius: 6px; overflow: hidden; font-family: Arial, sans-serif; font-size: .8rem; color:#fff; margin: 10px 0 4px; }
+  .bar div { display:flex; align-items:center; justify-content:center; white-space: nowrap; overflow:hidden; }
+  input[type=range] { width: 100%; }
+  .note { font-size: .9rem; color: var(--soft); }
+  footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px; color: var(--soft); font-size: .9rem; }
+  @media (max-width: 640px) { table { font-size: .82rem; } .bar { height: 44px; font-size:.72rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Context Engineering</h1>
+  <p class="sub">The discipline of deciding <em>what a model sees</em>: selecting, retrieving, budgeting, ordering, securing, and evaluating the information in every request — from first principles to production systems.</p>
+  <p class="sub">This is the static learning companion for the <a href="https://github.com/AdilShamim8/Context-Engineering">GitHub repository</a>; every link below points back into the source.</p>
+</header>
+
+<h2>Start where you are</h2>
+<div class="grid">
+  <div class="card"><b>Beginner</b><span>Understand and build a basic context pipeline — 2–3 weeks. <a href="https://github.com/AdilShamim8/Context-Engineering/blob/main/docs/learning-paths/learning-routes.md">Route 1</a></span></div>
+  <div class="card"><b>Intermediate</b><span>Implement retrieval, skills, memory, and evals — 5–6 weeks. <a href="https://github.com/AdilShamim8/Context-Engineering/blob/main/docs/learning-paths/learning-routes.md">Route 2</a></span></div>
+  <div class="card"><b>Advanced</b><span>Optimize, scale, and secure real systems — DSPy, sharding, capstone. <a href="https://github.com/AdilShamim8/Context-Engineering/blob/main/docs/learning-paths/learning-routes.md">Route 3</a></span></div>
+</div>
+
+<h2>Try it: the context budget, interactively</h2>
+<p class="note">A deterministic model of token budgeting (Chapter 12). Drag the window size; watch instruction and safety content survive while chatter sheds — the trade the allocator makes on every request.</p>
+<div class="budget">
+  <label for="window" class="mono">Context window: <span id="wv">2000</span> tokens (output reserve: 256)</label>
+  <input id="window" type="range" min="700" max="4000" step="50" value="2000" oninput="render()">
+  <div class="bar" id="bar"></div>
+  <div class="note" id="note"></div>
+</div>
+<script>
+  const parts = [
+    { n: "instructions", t: 90,  min: true,  c: "#0f6b5f" },
+    { n: "pinned state",  t: 60,  min: true,  c: "#12655d" },
+    { n: "decisive evidence", t: 700, min: false, c: "#2f7fb5" },
+    { n: "history",       t: 420, min: false, c: "#7c8ea3" },
+    { n: "tool output",   t: 260, min: false, c: "#7c8ea3" },
+    { n: "chatter ×3",    t: 480, min: false, c: "#b9c4d0" },
+  ];
+  function render() {
+    const w = +document.getElementById("window").value;
+    document.getElementById("wv").textContent = w;
+    let avail = w - 256, dropped = [];
+    let kept = parts.map(p => ({ ...p }));
+    // Priority order: instructions/state first, then evidence, then the rest.
+    const order = [0, 1, 2, 3, 4, 5];
+    for (const i of order) {
+      const p = kept[i];
+      if (p.t <= avail) { avail -= p.t; p.keep = p.t; }
+      else if (p.min || p.n.includes("evidence")) {
+        p.keep = Math.max(0, avail); if (p.keep < p.t) dropped.push(p.n + " (truncated)");
+        avail = 0;
+      } else { p.keep = 0; dropped.push(p.n); }
+    }
+    const bar = document.getElementById("bar");
+    bar.innerHTML = "";
+    const total = w - 256;
+    for (const p of kept) {
+      if (p.keep <= 0) continue;
+      const d = document.createElement("div");
+      d.style.width = (p.keep / total * 100) + "%";
+      d.style.background = p.c;
+      d.textContent = p.n;
+      d.title = p.n + ": " + p.keep + "/" + p.t + " tokens";
+      bar.appendChild(d);
+    }
+    const empty = document.createElement("div");
+    empty.style.width = Math.max(0, avail / total * 100) + "%";
+    empty.style.background = "#eceff3";
+    empty.title = "headroom: " + avail + " tokens";
+    bar.appendChild(empty);
+    document.getElementById("note").textContent = dropped.length
+      ? "Dropped/truncated under pressure: " + dropped.join(", ") + " — every drop is named, never silent."
+      : "Everything fits — headroom is itself a budgeting decision.";
+  }
+  render();
+</script>
+
+<h2>The curriculum in one table</h2>
+<table>
+  <tr><th>Part</th><th>Theme</th><th>Key artifacts</th></tr>
+  <tr><td>0–I</td><td>Orientation, foundations, diagnosis</td><td><span class="mono">cli inspect</span>, Lab 00, glossary</td></tr>
+  <tr><td>II</td><td>Knowledge, chunking, retrieval, provenance</td><td>BM25 + RRF (<span class="mono">retrieval.py</span>), Lab 07</td></tr>
+  <tr><td>III</td><td>Selection, budgeting, ordering, compression, caching</td><td><span class="mono">budget.py</span>, Lab 13</td></tr>
+  <tr><td>IV–V</td><td>Memory, state, tools, agents, multimodal</td><td>Lab 17, orchestrator, <a href="https://github.com/AdilShamim8/Context-Engineering/tree/main/skills">skills/</a></td></tr>
+  <tr><td>VI</td><td>Security, privacy, governance</td><td>Lab 24, attack corpus, failure lab</td></tr>
+  <tr><td>VII</td><td>Evaluation and observability</td><td>Golden suite, Lab 27, <span class="mono">metrics.py</span></td></tr>
+  <tr><td>VIII</td><td>Production, scaling, degradation</td><td><span class="mono">sharded.py</span>, sharding lab</td></tr>
+  <tr><td>IX</td><td>Reference implementation, capstone</td><td>Knowledge assistant, capstone defense</td></tr>
+</table>
+
+<h2>Runnable, offline, honest</h2>
+<div class="grid">
+  <div class="card"><b>324+ tests, all deterministic</b><span>The whole discipline runs without an API key — the determinism is the teaching instrument.</span></div>
+  <div class="card"><b>12 failure modes, executable</b><span>From overflow to citation failure: baseline, mitigation, measured after — <a href="https://github.com/AdilShamim8/Context-Engineering/blob/main/labs/lab-failure-laboratory/README.md">the failure laboratory</a>.</span></div>
+  <div class="card"><b>Live-model results marked NOT RUN</b><span>Optional DSPy and provider paths ship as tested wiring; the repository never fakes a benchmark.</span></div>
+</div>
+
+<h2>Interview preparation</h2>
+<p class="note">30+ files in the <a href="https://github.com/AdilShamim8/Context-Engineering/tree/main/interview">interview hub</a>: 42-question Q&A bank, 60-question drill pool, 11 design prompts across two case sets, three behavioral banks, 103 flashcards, scenario banks, and a graded 60-minute mock — every answer grounded in a runnable artifact.</p>
+
+<footer>
+  Source: <a href="https://github.com/AdilShamim8/Context-Engineering">github.com/AdilShamim8/Context-Engineering</a> · License: to be decided by the repository owner (see ROADMAP) · The Nimbus Dynamics corpus is fictional.
+</footer>
+
+</div>
+</body>
+</html>
