@@ -15,6 +15,12 @@ Context Engineering is more than prompt writing. Prompts are one component of co
 - **A project portfolio** — 11 projects from beginner to capstone, all runnable locally without paid APIs (`projects/`).
 - **A synthetic dataset** — the fictional *Nimbus Dynamics* corporate knowledge base, which evolves across the entire curriculum (`datasets/synthetic/`).
 - **A test suite** — unit, integration, and evaluation tests, all deterministic (`tests/`), run on every push by CI (`.github/workflows/ci.yml`).
+- **An Agent Skills system** — SKILL.md discovery, validation, traced selection, budget-aware progressive disclosure, and a hardened security boundary (`skills/`, `src/context_engineering/skills.py`).
+- **Dense and hybrid retrieval** — an EmbeddingProvider interface, a deterministic synthetic provider, exact cosine search, and RRF fusion with the lexical baseline (`src/context_engineering/embeddings.py`).
+- **A sharded-search simulator** — scatter/gather, global top-k merge, and visible partial-shard failure, teaching the statistics of scale (`src/context_engineering/sharded.py`).
+- **A context failure laboratory** — all twelve failure modes as runnable fixtures with mitigations (`src/context_engineering/failures.py`).
+- **Component-level metrics** — Precision@K, Recall@K, hit rate, MRR, nDCG@K, plus context metrics, with hand-computed tests (`src/context_engineering/metrics.py`).
+- **An optional DSPy track** — signatures, deterministic program baseline, leakage-refusing splits, and an opt-in live path (`src/context_engineering/adapters/dspy_track.py`, [advanced track](docs/advanced-tracks/dspy.md)).
 
 ## Quick start
 
@@ -43,6 +49,8 @@ python -m context_engineering.cli evaluate
 ```
 
 Full setup instructions, including troubleshooting: `docs/getting-started.md`.
+
+**New to the repository?** Pick a [learning route](docs/learning-paths/learning-routes.md) — beginner, intermediate, or advanced — or jump to the [five-minute tour](docs/cli-tour.md).
 
 ## Curriculum map
 
