@@ -69,9 +69,12 @@ class ValidationTests(unittest.TestCase):
     def test_the_defect_substring_no_longer_passes(self) -> None:
         # A well-formed but FABRICATED citation: "hr-remote-work-v99" was
         # never retrieved. Legacy substring matching accepted it because
-        # it merely contains "hr-remote-work".
+        # it merely contains "hr-remote-work". Fabrication detection needs
+        # the authorized set — that is exactly what it is for.
         report = validate_citations(
-            ["hr-remote-work-v99 (2026-01-01)"], expected_sources=["hr-remote-work"]
+            ["hr-remote-work-v99 (2026-01-01)"],
+            expected_sources=["hr-remote-work"],
+            authorized_sources=["hr-remote-work"],
         )
         self.assertFalse(report.ok)
         self.assertIn("hr-remote-work", report.missing)
@@ -140,7 +143,9 @@ class ValidationTests(unittest.TestCase):
 
     def test_failure_messages_are_level_attributed(self) -> None:
         report = validate_citations(
-            ["made-up-doc v1"], expected_sources=["hr-remote-work"]
+            ["made-up-doc v1"],
+            expected_sources=["hr-remote-work"],
+            authorized_sources=["hr-remote-work"],
         )
         failures = report.failures()
         self.assertIn("expected source not cited: 'hr-remote-work'", failures)
