@@ -72,7 +72,7 @@ class ValidationTests(unittest.TestCase):
         # it merely contains "hr-remote-work". Fabrication detection needs
         # the authorized set — that is exactly what it is for.
         report = validate_citations(
-            ["hr-remote-work-v99 (2026-01-01)"],
+            ["hr-remote-work-v99 v1 (2026-01-01)"],
             expected_sources=["hr-remote-work"],
             authorized_sources=["hr-remote-work"],
         )
