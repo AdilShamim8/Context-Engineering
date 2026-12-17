@@ -1,6 +1,6 @@
 # Project — Self-Optimizing RAG with DSPy (Advanced)
 
-> Tier: Advanced · Prerequisites: Parts VII + the [DSPy track](../../docs/advanced-tracks/dspy.md) · Builds on: `adapters/dspy_track.py`, `evaluation.py`, `citations.py` · Upgrade Phase 10, Project 3
+> Tier: Advanced · Prerequisites: Parts VII + the [DSPy track](../../../docs/advanced-tracks/dspy.md) · Builds on: `adapters/dspy_track.py`, `evaluation.py`, `citations.py` · Upgrade Phase 10, Project 3
 
 ## Problem statement
 

@@ -1,6 +1,6 @@
 # Project — Skill-Based Context Agent (Advanced)
 
-> Tier: Advanced · Prerequisites: Parts V–VI + the [skills system](../../src/context_engineering/skills.py) · Builds on: `skills.py`, `orchestrator.py`, `tools.py` · Upgrade Phase 10, Project 4
+> Tier: Advanced · Prerequisites: Parts V–VI + the [skills system](../../../src/context_engineering/skills.py) · Builds on: `skills.py`, `orchestrator.py`, `tools.py` · Upgrade Phase 10, Project 4
 
 ## Problem statement
 

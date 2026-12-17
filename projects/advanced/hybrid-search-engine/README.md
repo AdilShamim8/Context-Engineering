@@ -22,7 +22,7 @@ Reuse, don't rebuild: `LexicalIndex`, `DenseRetriever`, `hybrid_search`, `rrf_fu
 1. **One interface, three modes** — a `SearchEngine.search(query, mode, k, filters)` with mode `"lexical" | "dense" | "hybrid"`.
 2. **Filters before ranking, fail-closed** — the access predicate from `provenance.py`, never post-hoc.
 3. **Provider boundary honored** — dense mode takes any `EmbeddingProvider`; the synthetic hashing provider is the default test fixture (label it synthetic everywhere it's reported).
-4. **The benchmark** — the fixed-relevance query set from the [retrieval metrics lab](../../labs/lab-retrieval-metrics/README.md); report P@K, R@K, hit rate, MRR, nDCG@K per mode, per query; state regressions honestly.
+4. **The benchmark** — the fixed-relevance query set from the [retrieval metrics lab](../../../labs/lab-retrieval-metrics/README.md); report P@K, R@K, hit rate, MRR, nDCG@K per mode, per query; state regressions honestly.
 5. **Scale extension (stretch)** — wrap the engine in `ShardedSearch`, report healthy vs degraded results, and name the df-drift you observe.
 
 ## Deliverables
