@@ -126,10 +126,12 @@ def validate_record(record: ExperimentRecord) -> list:
     return problems
 
 
-def assert_valid(record: ExperimentRecord) -> None:
+def assert_valid(record: ExperimentRecord) -> ExperimentRecord:
+    """Validate and PASS THROUGH the record — ``return assert_valid(r)`` works."""
     problems = validate_record(record)
     if problems:
         raise ValueError(
             f"experiment {record.experiment_id!r} violates the research protocol: "
             + "; ".join(problems)
         )
+    return record
