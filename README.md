@@ -21,6 +21,12 @@ Context Engineering is more than prompt writing. Prompts are one component of co
 - **A context failure laboratory** — all twelve failure modes as runnable fixtures with mitigations (`src/context_engineering/failures.py`).
 - **Component-level metrics** — Precision@K, Recall@K, hit rate, MRR, nDCG@K, plus context metrics, with hand-computed tests (`src/context_engineering/metrics.py`).
 - **An optional DSPy track** — signatures, deterministic program baseline, leakage-refusing splits, and an opt-in live path (`src/context_engineering/adapters/dspy_track.py`, [advanced track](docs/advanced-tracks/dspy.md)).
+- **A context-rot research suite** — nine protocol-validated experiments (placement, length boundary, noise, compression, selection, long-horizon, resume, memory lifecycle, handoff) with recorded results and honest evidence classes (`src/context_engineering/research/`, [report](docs/research/context-rot.md)).
+- **A benchmark suite** — four deterministic scenario packs (multi-hop, placement, injection-resistance, memory) with provenance, versioning, and three-way splits (`src/context_engineering/benchmarks.py`, [report](docs/benchmarks/benchmark-suite.md)).
+- **Scoped memory and handoffs** — structural user/session isolation, per-scope erasure, and history-free agent handoffs (`memory.py`, `handoff.py`).
+- **A local semantic embedding adapter** — corpus-learned TF-IDF with co-occurrence smoothing, plus pseudo-relevance query expansion (`adapters/local_semantic.py`, `retrieval.py`).
+- **Tool output safety and recursive redaction** — bounded/wrapped/validated tool results and trace redaction with statistics (`tool_safety.py`, `redaction.py`).
+- **An interactive learning site** — eight playgrounds over recorded engine output, responsive and honestly labeled (`docs/website/`).
 
 ## Quick start
 
