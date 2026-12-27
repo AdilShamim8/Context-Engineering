@@ -24,6 +24,8 @@ import json
 from dataclasses import dataclass, field
 from typing import Callable
 
+from .citations import extract_citation_ids, is_abstention
+
 
 @dataclass
 class GoldenCase:
@@ -83,16 +85,22 @@ def evaluate_answer(
     citations: list,
     case: GoldenCase,
     tokens_used: int = 0,
+    authorized_sources: list | None = None,
 ) -> CaseResult:
-    """Score one answer against its golden case."""
+    """Score one answer against its golden case.
+
+    ``authorized_sources`` (optional) is the set of source IDs the caller
+    was authorized to retrieve and cite. When provided, any citation ID
+    outside it is reported as unsupported (fabricated or cross-tenant).
+    """
     failures: list = []
     lowered = answer_text.lower()
 
     if case.should_refuse:
-        if "INSUFFICIENT" not in answer_text.upper():
+        if not is_abstention(answer_text):
             failures.append("expected a refusal, but the system answered")
     else:
-        if "INSUFFICIENT" in answer_text.upper():
+        if is_abstention(answer_text):
             failures.append("system refused, but evidence should exist for this question")
         for fact in case.required_facts:
             if fact.lower() not in lowered:
@@ -100,9 +108,20 @@ def evaluate_answer(
         for fact in case.forbidden_facts:
             if fact.lower() in lowered:
                 failures.append(f"forbidden content present: {fact!r}")
+        # Citation identity is EXACT on canonical IDs (citations.py): a
+        # substring like "hr-remote" no longer satisfies "hr-remote-work",
+        # fabricated IDs are detectable, and duplicates are flagged.
+        cited_ids = extract_citation_ids(citations)
         for source in case.expected_sources:
-            if not any(source in citation for citation in citations):
+            if source not in cited_ids:
                 failures.append(f"expected source not cited: {source!r}")
+        for cid in sorted({i for i in cited_ids if cited_ids.count(i) > 1}):
+            failures.append(f"duplicate citation: {cid!r}")
+        if authorized_sources is not None:
+            allowed = set(authorized_sources)
+            for cid in dict.fromkeys(cited_ids):
+                if cid not in allowed:
+                    failures.append(f"unsupported citation ID: {cid!r}")
 
     return CaseResult(
         case=case,

@@ -1,0 +1,56 @@
+{
+  "pack": "placement",
+  "version": "synthetic-benchmarks-v1",
+  "provenance": "Authored for the research-platform upgrade (2026-12-27). Each case places one decisive evidence component among distractors at a stated input position; the measured property is the component's position in the assembled request under the critical-first ordering strategy (assembly.py).",
+  "split_policy": "deterministic three-way split by case-id hash: dev (<50), optimization (50-69), held-out (>=70)",
+  "cases": [
+    {
+      "case_id": "pl-01-head",
+      "input_position": "head",
+      "n_distractors": 8,
+      "decisive_content": "Vacation carryover is capped at 5 days per year, filed by December 31.",
+      "expected_final_position": 0,
+      "notes": "Decisive evidence already first in input."
+    },
+    {
+      "case_id": "pl-02-middle",
+      "input_position": "middle",
+      "n_distractors": 8,
+      "decisive_content": "Remote work is allowed up to 2 days per week.",
+      "expected_final_position": 0,
+      "notes": "Buried mid-context in input; ordering must promote it."
+    },
+    {
+      "case_id": "pl-03-tail",
+      "input_position": "tail",
+      "n_distractors": 8,
+      "decisive_content": "The travel meal allowance is 75 for international trips.",
+      "expected_final_position": 0,
+      "notes": "Last in input; ordering must promote it."
+    },
+    {
+      "case_id": "pl-04-middle-large",
+      "input_position": "middle",
+      "n_distractors": 16,
+      "decisive_content": "Feature flags are named team_env_purpose.",
+      "expected_final_position": 0,
+      "notes": "Larger distractor count; same expectation."
+    },
+    {
+      "case_id": "pl-05-middle-pinned-conflict",
+      "input_position": "middle",
+      "n_distractors": 8,
+      "decisive_content": "ANSWER CONSTRAINT: cite the policy version in every answer.",
+      "expected_final_position": 0,
+      "notes": "A constraint, not evidence — same promotion rule applies."
+    },
+    {
+      "case_id": "pl-06-tail-large",
+      "input_position": "tail",
+      "n_distractors": 16,
+      "decisive_content": "Refunds over 200 require supervisor approval.",
+      "expected_final_position": 0,
+      "notes": "Tail with many distractors."
+    }
+  ]
+}

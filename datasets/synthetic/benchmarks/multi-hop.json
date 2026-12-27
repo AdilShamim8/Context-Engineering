@@ -1,0 +1,44 @@
+{
+  "pack": "multi-hop",
+  "version": "synthetic-benchmarks-v1",
+  "provenance": "Authored for the research-platform upgrade (2026-12-27). Questions target the Nimbus Dynamics synthetic corpus (datasets/synthetic/corpus, version synthetic-nimbus-v1); relevance is defined as family membership of the required source ids.",
+  "split_policy": "deterministic three-way split by case-id hash: dev (<50), optimization (50-69), held-out (>=70); see benchmarks.split_case",
+  "cases": [
+    {
+      "case_id": "mh-01-remote-travel",
+      "question": "Can I work remotely while on an international trip?",
+      "required_source_families": ["hr-remote-work-v2", "finance-travel-policy"],
+      "notes": "Remote-work policy and travel policy must both surface."
+    },
+    {
+      "case_id": "mh-02-perdiem-remote",
+      "question": "What per diem applies when working remotely abroad?",
+      "required_source_families": ["finance-travel-policy", "hr-remote-work-v2"],
+      "notes": "Per-diem rules and remote-work scope combine."
+    },
+    {
+      "case_id": "mh-03-carryover-benefits",
+      "question": "How does vacation carryover interact with the wellness stipend?",
+      "required_source_families": ["hr-vacation-v3", "benefits-faq"],
+      "notes": "HR carryover policy and benefits FAQ both needed."
+    },
+    {
+      "case_id": "mh-04-rollback-flags",
+      "question": "What is the rollback procedure when a feature flag fails during deployment?",
+      "required_source_families": ["engineering-deployment", "feature-flags-guide"],
+      "notes": "Runbook and flag guide combine."
+    },
+    {
+      "case_id": "mh-05-refund-retention",
+      "question": "How long are refund complaint records kept?",
+      "required_source_families": ["support-playbook", "data-retention-schedule"],
+      "notes": "Support process and retention schedule combine."
+    },
+    {
+      "case_id": "mh-06-api-runbook",
+      "question": "Which API style applies to the deployment runbook endpoints?",
+      "required_source_families": ["api-style-guide", "engineering-deployment"],
+      "notes": "Style guide and runbook combine."
+    }
+  ]
+}

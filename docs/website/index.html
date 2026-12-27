@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context Engineering — Learn to engineer what AI models know, remember and use</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="page">
+  <a class="back" href="https://github.com/AdilShamim8/Context-Engineering">↑ GitHub repository</a>
+  <h1>Context Engineering</h1>
+  <p class="sub">Learn to engineer what AI models know, remember and use. Eight interactive playgrounds over a deterministic, standard-library reference engine — every number on this site was produced by the repository's own code and links back to its source.</p>
+</header>
+
+<h2>The playgrounds</h2>
+<div class="grid">
+  <a class="card" href="window-visualizer.html"><b>Context Window Visualizer</b><span>See how instructions, evidence, memory, history, tool definitions and reserved output share one window.</span></a>
+  <a class="card" href="budget-simulator.html"><b>Context Budget Simulator</b><span>Change the token budget; watch which components survive, shrink or drop — with reasons.</span></a>
+  <a class="card" href="lost-in-middle.html"><b>Lost-in-the-Middle Explorer</b><span>Move decisive evidence through the context and see the recorded position experiment.</span></a>
+  <a class="card" href="compression.html"><b>Compression Playground</b><span>Compare five strategies: tokens spent versus required facts retained.</span></a>
+  <a class="card" href="retrieval.html"><b>Retrieval Explorer</b><span>Real BM25 rankings, scores and provenance from the synthetic Nimbus corpus.</span></a>
+  <a class="card" href="memory.html"><b>Agent Memory Explorer</b><span>Step through a memory lifecycle: store, retrieve, correct, expire, erase — scoped per user.</span></a>
+  <a class="card" href="security.html"><b>Context Security Playground</b><span>Instruction hierarchy, untrusted wrapping and injection screening on your own text.</span></a>
+  <a class="card" href="benchmarks.html"><b>Benchmark Dashboard</b><span>Actual suite results with configuration, dataset versions and stated limitations.</span></a>
+</div>
+
+<h2>What makes this honest</h2>
+<div class="grid">
+  <div class="card"><b>Simulations are labeled</b><span>Every illustrative value carries a <em class="chip sim" style="display:inline-block;margin:0">simulation</em> label; measured pipeline values carry <em class="chip measured" style="display:inline-block;margin:0">measured</em>.</span></div>
+  <div class="card"><b>449 deterministic tests</b><span>The engine behind these pages runs the repository's 449-test suite in CI — no API keys, no nondeterminism, no fabricated benchmarks.</span></div>
+  <div class="card"><b>Live-model results: NOT RUN</b><span>Optional provider paths are implemented and contract-tested, but live-model numbers are never claimed — the repository marks them NOT RUN.</span></div>
+</div>
+
+<footer>
+  Source: <a href="https://github.com/AdilShamim8/Context-Engineering">github.com/AdilShamim8/Context-Engineering</a> ·
+  the Nimbus Dynamics corpus is fictional · License: to be decided by the repository owner.
+</footer>
+</div>
+</body>
+</html>

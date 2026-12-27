@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lost-in-the-Middle Explorer — Context Engineering</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="page">
+  <a class="back" href="index.html">← All playgrounds</a>
+  <h1>Lost-in-the-Middle Explorer</h1>
+  <p class="sub">Move one decisive fact through a 21-item context and watch the recorded experiment: what position effects look like, what we can honestly claim about them, and what only a real model can measure.</p>
+  <em class="chip sim">simulation · illustrative U-shape profile (floor 0.55) — not fit to any model</em>
+</header>
+
+<div class="card">
+  <label for="pos" class="mono">decisive evidence at position <span id="pv">10</span> of 0–20</label>
+  <input id="pos" type="range" min="0" max="20" step="1" value="10" oninput="render()">
+  <div id="strip" style="display:flex; gap:2px; margin:14px 0;" role="img" aria-label="context positions with decisive evidence highlighted"></div>
+  <p class="note" id="verdict"></p>
+</div>
+
+<h2>The recorded experiment (E1 — placement)</h2>
+<div class="card">
+  <div class="table-scroll"><table>
+    <thead><tr><th>Position</th><th>Expected fact-recovery weight</th><th>Reading</th></tr></thead>
+    <tbody id="weights"></tbody>
+  </table></div>
+</div>
+
+<h2>What this can and cannot tell you</h2>
+<div class="grid">
+  <div class="card"><b>Can: make the mechanism executable</b><span>The U-shape (high at the ends, floor in the middle) matches the qualitative finding of Liu et al. 2023 — and this page shows what ordering discipline does about it: critical content first.</span></div>
+  <div class="card"><b>Cannot: measure real-model attention</b><span>The 0.55 floor and linear rise are illustrative parameters. Real position effects are model-, task- and length-dependent; measuring them needs a live-model run (RULER's protocol is the reference).</span></div>
+  <div class="card"><b>Does: record its own boundary</b><span>Experiment E2 in the research suite documents what a purely positional profile <em>cannot</em> establish — length degradation — instead of faking it.</span></div>
+</div>
+
+<footer>
+  Experiment: <a href="https://github.com/AdilShamim8/Context-Engineering/blob/main/src/context_engineering/research/experiments.py">research/experiments.py (E1, E2)</a> · Report: <a href="https://github.com/AdilShamim8/Context-Engineering/blob/main/docs/research/context-rot.md">docs/research/context-rot.md</a> · Source paper: Liu et al., <a href="https://arxiv.org/abs/2307.03172">arXiv:2307.03172</a> (qualitative shape only).
+</footer>
+</div>
+
+<script>
+// E1 recorded weights (21 positions, deterministic profile; from the
+// research suite's results.json — illustrative, not model-fit).
+const W = {0:1.0,1:0.955,2:0.91,3:0.865,4:0.82,5:0.775,6:0.73,7:0.685,8:0.64,9:0.595,10:0.55,11:0.595,12:0.64,13:0.685,14:0.73,15:0.775,16:0.82,17:0.865,18:0.91,19:0.955,20:1.0};
+function color(w) { return w > 0.85 ? "#1c7a3d" : w > 0.7 ? "#2f7fb5" : w > 0.6 ? "#b3852f" : "#a34a2a"; }
+function render() {
+  const pos = +document.getElementById("pos").value;
+  document.getElementById("pv").textContent = pos;
+  const strip = document.getElementById("strip");
+  strip.innerHTML = "";
+  for (let i = 0; i <= 20; i++) {
+    const cell = document.createElement("div");
+    cell.style.flex = "1";
+    cell.style.height = "38px";
+    cell.style.borderRadius = "3px";
+    cell.style.background = i === pos ? "#0f6b5f" : "#e3e9ef";
+    cell.title = `position ${i}: weight ${W[i].toFixed(3)}` + (i === pos ? " ← decisive evidence" : "");
+    strip.appendChild(cell);
+  }
+  const w = W[pos];
+  const band = w > 0.85 ? "end-adjacent (well attended)" : w > 0.6 ? "transitional" : "the lost middle (weakest expected recovery)";
+  document.getElementById("verdict").textContent =
+    `Position ${pos}: weight ${w.toFixed(3)} — ${band}. ` +
+    (pos >= 8 && pos <= 12
+      ? "This is the middle where evidence effectively disappears: the mitigation is ordering (critical content first), not hoping."
+      : "Nearer an end, expected recovery is strong — but ordering discipline should make position a choice, not an accident.");
+  const tbody = document.getElementById("weights");
+  tbody.innerHTML = "";
+  for (let i = 0; i <= 20; i++) {
+    const tr = document.createElement("tr");
+    if (i === pos) tr.style.background = "#eef4f2";
+    tr.innerHTML = `<td class="mono">${i}</td><td style="color:${color(W[i])};font-weight:600">${W[i].toFixed(3)}</td><td>${W[i] > 0.85 ? "strong" : W[i] > 0.6 ? "moderate" : "weak (lost middle)"}</td>`;
+    tbody.appendChild(tr);
+  }
+}
+render();
+</script>
+</body>
+</html>

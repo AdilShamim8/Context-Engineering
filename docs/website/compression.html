@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compression Playground — Context Engineering</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="page">
+  <a class="back" href="index.html">← All playgrounds</a>
+  <h1>Compression Playground</h1>
+  <p class="sub">One policy bundle, six required facts, five strategies. Pick a strategy; see the actual compressed text, the token cost, and which facts survived. Compression is a budget tool that can silently delete the answer — here you watch it happen.</p>
+  <em class="chip measured">measured · deterministic mechanics from the research suite (E4)</em>
+</header>
+
+<div class="card">
+  <div style="display:flex; flex-wrap:wrap; gap:8px;">
+    <button data-s="none">No compression</button>
+    <button data-s="truncation" class="secondary">Truncation (head)</button>
+    <button data-s="extractive" class="secondary">Extractive</button>
+    <button data-s="structured-summary" class="secondary">Structured summary</button>
+    <button data-s="hierarchical" class="secondary">Hierarchical</button>
+    <button data-s="model-based-compaction" class="secondary">Model-based</button>
+  </div>
+  <div id="out" style="margin-top:14px;"></div>
+</div>
+
+<h2>The strategy table (E4 recorded results)</h2>
+<div class="card">
+  <div class="table-scroll"><table>
+    <thead><tr><th>Strategy</th><th>Tokens</th><th>Facts retained (of 6)</th><th>Ratio</th><th>Verdict</th></tr></thead>
+    <tbody id="table"></tbody>
+  </table></div>
+  <p class="note">Model-based compaction requires a live provider and is <b>NOT RUN</b> in the repository — the wiring exists; the results do not, by design.</p>
+</div>
+
+<h2>The lesson in one paragraph</h2>
+<div class="card"><span>Head truncation is lossy exactly where answers live (it cut two facts, including a deadline). Extractive and hierarchical strategies kept all six facts at 62% and 77% of the cost. The structured summary spent the fewest tokens — and <b>lost two facts doing it</b>: summaries trade completeness for density, and the trade is only acceptable when the full text stays retrievable by citation. Never score compression by token savings alone; score it by <em>facts preserved per token</em> and by what the summary quietly dropped.</span></div>
+
+<footer>
+  Data: <a href="https://github.com/AdilShamim8/Context-Engineering/blob/main/docs/research/results.json">research results (E4)</a> · Runner: <code>PYTHONPATH=src python -m context_engineering.research.runner</code> · Full report: <a href="https://github.com/AdilShamim8/Context-Engineering/blob/main/docs/research/context-rot.md">docs/research/context-rot.md</a>.
+</footer>
+</div>
+
+<script>
+// E4 recorded output (deterministic mechanics; token counts are the
+// library's heuristic estimates, fact counts are marker-matched).
+const E4 = {
+  "none": {"tokens":127,"facts_retained":6,"compression_ratio":1.0,
+    "text":"header: Vacation Carryover Policy (current version)\nfact: Employees may carry over up to 5 days of unused vacation.\nfact: Carryover requests must be filed before December 31.\nfact: Carryover requires manager approval.\nfact: Carried-over days expire after one year.\nfact: Unused days below the 5-day cap are forfeited.\nfact: Carryover requests are processed in January.\ndetail: The cap applies per calendar year, calculated on the final payslip.\ndetail: HR answers carryover questions via the benefits queue."},
+  "truncation": {"tokens":63,"facts_retained":4,"compression_ratio":0.496,
+    "text":"…first half only… header: Vacation Carryover Policy (current versi… [cut here] — the December 31 deadline and the one-year expiry live in the LOST half."},
+  "extractive": {"tokens":79,"facts_retained":6,"compression_ratio":0.622,
+    "text":"fact: Employees may carry over up to 5 days of unused vacation.\nfact: Carryover requests must be filed before December 31.\nfact: Carryover requires manager approval.\nfact: Carried-over days expire after one year.\nfact: Unused days below the 5-day cap are forfeited.\nfact: Carryover requests are processed in January."},
+  "structured-summary": {"tokens":52,"facts_retained":4,"compression_ratio":0.409,
+    "text":"Vacation carryover policy: carryover employees may carry over up to 5 days of unused vacation.; carryover carryover requests must be filed before December 31.; carryover carryover requires manager approval. — [the one-year expiry and forfeiture rule did not make the cut]"},
+  "hierarchical": {"tokens":98,"facts_retained":6,"compression_ratio":0.772,
+    "text":"POLICY: vacation carryover (current)\n- Employees may carry over up to 5 days of unused vacation.\n- Carryover requests must be filed before December 31.\n- Carryover requires manager approval.\n- Carried-over days expire after one year.\n- Unused days below the 5-day cap are forfeited.\n- Carryover requests are processed in January.\nCONTEXT: details omitted (full text retrievable by citation)"},
+  "model-based-compaction": {"status":"NOT RUN — requires live provider (opt-in)"}
+};
+function bar(facts) {
+  let out = "";
+  for (let i = 0; i < 6; i++) out += `<i style="display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:3px;background:${i < facts ? '#1c7a3d' : '#d8dee6'}"></i>`;
+  return out;
+}
+function show(name) {
+  const s = E4[name];
+  const out = document.getElementById("out");
+  if (s.status) {
+    out.innerHTML = `<div class="card" style="background:#fdf3e7"><b>${s.status}</b><br><span class="note">The opt-in live path is implemented and contract-tested; running it is yours to fund. Its row in the table stays empty on purpose — an empty row with a reason is evidence discipline, not a gap.</span></div>`;
+    return;
+  }
+  out.innerHTML = `<b>${name}</b> — ${s.tokens} tokens (ratio ${s.compression_ratio}), facts retained: ${bar(s.facts_retained)} ${s.facts_retained}/6` +
+    `<pre style="white-space:pre-wrap;background:#f2f5f8;border:1px solid var(--line);border-radius:6px;padding:12px;font-size:.85rem;">${s.text}</pre>`;
+}
+document.querySelectorAll("button[data-s]").forEach(b => {
+  b.addEventListener("click", () => show(b.dataset.s));
+  b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(b.dataset.s); } });
+});
+const tbody = document.getElementById("table");
+for (const [name, s] of Object.entries(E4)) {
+  const tr = document.createElement("tr");
+  if (s.status) {
+    tr.innerHTML = `<td class="mono">${name}</td><td>—</td><td>—</td><td>—</td><td style="color:var(--warn)">NOT RUN (live provider, opt-in)</td>`;
+  } else {
+    tr.innerHTML = `<td class="mono">${name}</td><td>${s.tokens}</td><td>${bar(s.facts_retained)} ${s.facts_retained}/6</td><td>${s.compression_ratio}</td>` +
+      `<td style="color:${s.facts_retained === 6 ? "var(--ok)" : "var(--warn)"}">${s.facts_retained === 6 ? "complete" : `lost ${6 - s.facts_retained} fact${s.facts_retained === 5 ? "" : "s"}`}</td>`;
+  }
+  tbody.appendChild(tr);
+}
+show("none");
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context Window Visualizer — Context Engineering</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="page">
+  <a class="back" href="index.html">← All playgrounds</a>
+  <h1>Context Window Visualizer</h1>
+  <p class="sub">A model request is a competition for one finite window. Adjust each component type's share and watch the rest of the window react — headroom is a decision too.</p>
+  <em class="chip sim">simulation · illustrative shares, not measured allocations</em>
+</header>
+
+<div class="card">
+  <label for="instructions" class="mono">instructions (trusted, priority 0)</label>
+  <input id="instructions" type="range" min="2" max="12" step="1" value="6" oninput="render()">
+  <label for="state" class="mono">pinned state + safety</label>
+  <input id="state" type="range" min="2" max="12" step="1" value="5" oninput="render()">
+  <label for="evidence" class="mono">retrieved evidence</label>
+  <input id="evidence" type="range" min="0" max="45" step="1" value="24" oninput="render()">
+  <label for="memory" class="mono">memory + history</label>
+  <input id="memory" type="range" min="0" max="30" step="1" value="12" oninput="render()">
+  <label for="tools" class="mono">tool definitions + results</label>
+  <input id="tools" type="range" min="0" max="30" step="1" value="8" oninput="render()">
+  <label for="output" class="mono">reserved output tokens</label>
+  <input id="output" type="range" min="4" max="40" step="1" value="20" oninput="render()">
+  <div class="bar" id="bar" role="img" aria-label="stacked context window allocation"></div>
+  <p class="note" id="note"></p>
+</div>
+
+<h2>What the colors mean</h2>
+<div class="legend">
+  <span><i style="background:#0f6b5f"></i>instructions — always wins ties</span>
+  <span><i style="background:#12655d"></i>pinned state + safety</span>
+  <span><i style="background:#2f7fb5"></i>evidence</span>
+  <span><i style="background:#7c8ea3"></i>memory + history</span>
+  <span><i style="background:#8a6d3b"></i>tools</span>
+  <span><i style="background:#a34a2a"></i>reserved output</span>
+  <span><i style="background:#eceff3"></i>headroom</span>
+</div>
+
+<h2>The rules this visualizes</h2>
+<div class="grid">
+  <div class="card"><b>Output is part of the window</b><span>Generation tokens come out of the same budget; an unreserved window cuts answers mid-sentence.</span></div>
+  <div class="card"><b>Trust is asymmetric</b><span>Instructions and pinned state are trusted application content; evidence, memory and tool results are untrusted data — wrapped and labeled before assembly.</span></div>
+  <div class="card"><b>Headroom is a choice</b><span>Leaving tokens unused buys robustness (longer answers, safety margins); spending them buys information. Both are defensible — silently overflowing is not.</span></div>
+</div>
+
+<footer>
+  Interactive illustration of the component model in <a href="https://github.com/AdilShamim8/Context-Engineering/blob/main/src/context_engineering/context.py">src/context_engineering/context.py</a> and the budgeting policy in <a href="https://github.com/AdilShamim8/Context-Engineering/blob/main/src/context_engineering/budget.py">budget.py</a>. Real allocations: <code>python -m context_engineering.cli budget</code>.
+</footer>
+</div>
+
+<script>
+const TOTAL = 100; // window in shares
+function render() {
+  const parts = [
+    { n: "instructions", t: +document.getElementById("instructions").value, c: "#0f6b5f", min: true },
+    { n: "state+safety", t: +document.getElementById("state").value, c: "#12655d", min: true },
+    { n: "evidence", t: +document.getElementById("evidence").value, c: "#2f7fb5" },
+    { n: "memory+history", t: +document.getElementById("memory").value, c: "#7c8ea3" },
+    { n: "tools", t: +document.getElementById("tools").value, c: "#8a6d3b" },
+    { n: "reserved output", t: +document.getElementById("output").value, c: "#a34a2a", min: true },
+  ];
+  const sum = parts.reduce((s, p) => s + p.t, 0);
+  let overflowed = sum > TOTAL;
+  // Scale down non-mandatory parts if over; mandatory parts never shrink silently — they overflow visibly.
+  const mandatory = parts.filter(p => p.min).reduce((s, p) => s + p.t, 0);
+  const optional = parts.filter(p => !p.min);
+  let available = TOTAL - mandatory;
+  if (available < 0) available = 0;
+  const optSum = optional.reduce((s, p) => s + p.t, 0);
+  const scale = (available > 0 && optSum > available) ? available / optSum : 1;
+  const bar = document.getElementById("bar");
+  bar.innerHTML = "";
+  let used = 0;
+  for (const p of parts) {
+    const share = p.min ? Math.min(p.t, TOTAL) : p.t * scale;
+    const d = document.createElement("div");
+    d.style.width = (share / TOTAL * 100) + "%";
+    d.style.background = p.c;
+    d.textContent = p.n;
+    d.title = `${p.n}: ${Math.round(share)} of ${TOTAL}`;
+    bar.appendChild(d);
+    used += share;
+  }
+  if (mandatory > TOTAL) {
+    const d = document.createElement("div");
+    d.style.width = "100%";
+    d.style.background = "repeating-linear-gradient(45deg,#a34a2a,#a34a2a 6px,#7a2f14 6px,#7a2f14 12px)";
+    d.textContent = "WINDOW OVERFLOW — mandatory content alone exceeds the window";
+    bar.appendChild(d);
+    document.getElementById("note").textContent = "Overflow: instructions + safety + reserved output exceed the window. The allocator would refuse this configuration rather than silently drop safety content.";
+    return;
+  }
+  const head = document.createElement("div");
+  head.className = "headroom";
+  head.style.width = ((TOTAL - used) / TOTAL * 100) + "%";
+  head.textContent = "headroom";
+  bar.appendChild(head);
+  document.getElementById("note").textContent = overflowed
+    ? "Over-subscribed: optional content was scaled down (" + Math.round(scale * 100) + "% of requested) to fit; every cut is visible here."
+    : "Everything requested fits; headroom is the unspent remainder.";
+}
+render();
+</script>
+</body>
+</html>

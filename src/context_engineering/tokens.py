@@ -19,7 +19,9 @@ it degrades gracefully to the heuristic when the dependency is absent.
 
 from __future__ import annotations
 
+import json
 import re
+from dataclasses import dataclass
 
 _WORD_RE = re.compile(r"\S+")
 
@@ -64,3 +66,83 @@ def make_estimator(exact: bool = False):
         except Exception:
             pass  # fall through to the heuristic
     return heuristic_token_count
+
+
+# ---------------------------------------------------------------------------
+# Workstream B: usage records with provenance, and tool-schema overhead
+# ---------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class TokenUsage:
+    """A token count that knows where it came from.
+
+    Budgets are PLANNED with estimates, but billing and hard limits are
+    ENFORCED with provider-reported usage. The ``exact`` flag and
+    ``source`` string keep those two evidence classes separate, so an
+    estimate can never masquerade as a measured cost (the same discipline
+    as the evaluation suite's evidence categories).
+
+    ``source`` conventions: ``"estimate"`` for heuristics,
+    ``"tokenizer:<name>"`` for a local exact tokenizer, and
+    ``"provider:<model>"`` for numbers reported back by the API.
+    """
+
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    exact: bool = False
+    source: str = "estimate"
+
+    @property
+    def total(self) -> int:
+        return self.prompt_tokens + self.completion_tokens
+
+    @property
+    def label(self) -> str:
+        return ("exact" if self.exact else "estimated") + f" ({self.source})"
+
+    @classmethod
+    def from_provider(cls, prompt_tokens: int, completion_tokens: int, model: str) -> "TokenUsage":
+        """Record usage exactly as a provider reported it."""
+        return cls(
+            prompt_tokens=prompt_tokens,
+            completion_tokens=completion_tokens,
+            exact=True,
+            source=f"provider:{model}",
+        )
+
+
+def estimate_tool_schema_tokens(schema: dict) -> int:
+    """Estimate the context overhead of one tool definition.
+
+    Tool definitions ride along in every tool-enabled request as JSON —
+    names, descriptions, parameter schemas, enums. Their cost is the
+    serialized schema plus a structural penalty per parameter: nested
+    JSON fragments (quotes, braces, nested keys) tokenize less densely
+    than prose. Budget accordingly — five tools can consume hundreds of
+    tokens before any evidence is retrieved.
+    """
+    if not schema:
+        return 0
+    serialized = json.dumps(schema, sort_keys=True, separators=(",", ":"))
+    base = heuristic_token_count(serialized)
+    params = schema.get("parameters", schema.get("input_schema", {}))
+    n_params = len(params.get("properties", {})) if isinstance(params, dict) else 0
+    return base + 2 * n_params
+
+
+def tool_definitions_overhead(tool_schemas: list) -> list:
+    """Per-tool overhead records plus the total, for budget planning.
+
+    Returns a list of ``(name, tokens)`` pairs followed by the total in
+    the last entry named ``__total__`` — a shape that renders directly
+    into allocation reports and the CLI budget view.
+    """
+    entries = []
+    total = 0
+    for schema in tool_schemas or []:
+        name = schema.get("name", schema.get("function", {}).get("name", "unnamed-tool"))
+        cost = estimate_tool_schema_tokens(schema)
+        entries.append((name, cost))
+        total += cost
+    entries.append(("__total__", total))
+    return entries
