@@ -24,12 +24,20 @@ from __future__ import annotations
 
 import math
 import re
+from collections import Counter
 from dataclasses import dataclass, field, replace
 from typing import Callable, Optional
 
 from .context import SourceRef
 
 WORD_RE = re.compile(r"[a-z0-9]+")
+
+#: Terms never added by query expansion: joining "policy" to "the and"
+#: helps nobody. Override per call via ``expand_query(stop=...)``.
+DEFAULT_EXPANSION_STOPWORDS = frozenset(
+    "the a an and or of to in for is are be may must with on at if we you "
+    "your their this that it as by from not no per up can will".split()
+)
 
 
 def tokenize(text: str) -> list:
@@ -150,3 +158,48 @@ def rrf_fuse(ranked_lists: list, k: int = 60, top_k: int = 5) -> list:
                 best[key] = item
     ordered = sorted(fused.items(), key=lambda kv: kv[1], reverse=True)[:top_k]
     return [replace(best[key], score=round(score, 4)) for key, score in ordered]
+
+
+def expand_query(
+    query: str,
+    index: LexicalIndex,
+    k: int = 3,
+    extra_terms: int = 3,
+    stop: Optional[set] = None,
+) -> str:
+    """Pseudo-relevance feedback: expand a query with corpus-salient terms.
+
+    Classic PRF, deterministic and transparent: fetch the top-``k`` BM25
+    results for the query, extract their most discriminative terms
+    (idf-weighted frequency, stopwords and original query terms
+    excluded), and append the top ``extra_terms`` to the query string.
+
+    When it helps: vocabulary mismatch where the corpus itself contains
+    the join — asking for "per diem" when documents say "meal allowance"
+    gains ground only if top results co-mention both. When it hurts:
+    the top results are wrong, and expansion amplifies the error. Always
+    compare expanded vs. original on your query set (the metrics lab).
+    """
+    if stop is None:
+        stop = set(DEFAULT_EXPANSION_STOPWORDS)
+    base_terms = set(tokenize(query))
+    if not base_terms or index.n_docs == 0:
+        return query
+    top = index.search(query, k=k)
+    if not top:
+        return query
+
+    term_scores: dict = {}
+    for r in top:
+        counts = Counter(tokenize(r.text))
+        for term, freq in counts.items():
+            if term in base_terms or term in stop or len(term) < 3:
+                continue
+            term_scores[term] = (
+                term_scores.get(term, 0.0) + index._idf(term) * (1.0 + math.log(freq))
+            )
+    ranked_terms = sorted(term_scores.items(), key=lambda kv: (-kv[1], kv[0]))
+    additions = [term for term, _ in ranked_terms[: max(0, extra_terms)]]
+    if not additions:
+        return query
+    return query.rstrip() + " " + " ".join(additions)
