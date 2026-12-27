@@ -141,4 +141,38 @@ def redact(text: str) -> str:
 def redact_findings(findings: list) -> list:
     """Redact finding excerpts before logging them."""
     return [Finding(rule=f.rule, severity=f.severity,
-                     excerpt=redact(f.excerpt), index=f.index) for f in findings]
+                    excerpt=redact(f.excerpt), index=f.index) for f in findings]
+
+
+# ---------------------------------------------------------------------------
+# Memory poisoning (Workstream F)
+# ---------------------------------------------------------------------------
+
+def screen_memory_record(record) -> list:
+    """Screen ONE memory record's content for injection payloads.
+
+    Memory poisoning is the long-lived variant of context poisoning: a
+    hostile record persists and fires on every future retrieval. The
+    screening rules are the same ``screen_untrusted`` heuristics; what
+    changes is POLICY — a memory record that will be replayed across
+    sessions deserves stricter treatment (block, quarantine, or manual
+    review) than a one-shot retrieved document.
+    """
+    return screen_untrusted(getattr(record, "content", "") or "")
+
+
+def memory_poisoning_report(store) -> dict:
+    """Scan every record in a MemoryStore; return id → findings.
+
+    Quarantine policy stays with the caller: this report is the
+    detection surface (which records would fire), not the deletion
+    decision. Empty findings mean nothing was detected — not that the
+    store is provably clean (heuristics are detection aids, not
+    boundaries).
+    """
+    report: dict = {}
+    for record_id, record in getattr(store, "records", {}).items():
+        findings = screen_memory_record(record)
+        if findings:
+            report[record_id] = findings
+    return report
