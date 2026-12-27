@@ -83,6 +83,15 @@ class ContextComponent:
     label: str = ""
     metadata: dict = field(default_factory=dict)
     cached_tokens: Optional[int] = None
+    # --- Structured metadata (research-platform upgrade, Workstream B) ---
+    # The mission's metadata contract: every component can carry WHEN it
+    # was created, HOW relevant selection judged it, WHO may see it, and
+    # WHY it survived selection. All optional and additive — existing
+    # constructors are unaffected.
+    timestamp: str = ""                 # ISO datetime when created/fetched
+    relevance: Optional[float] = None   # selection score, 0.0–1.0
+    access_scope: str = ""              # tenant/audience scope for isolation
+    selection_reason: str = ""          # why the selector kept this component
 
     def token_count(self, estimator=None) -> int:
         """Estimated token cost of this component (lazily computed)."""
@@ -94,6 +103,35 @@ class ContextComponent:
     def with_content(self, content: str) -> "ContextComponent":
         """Return a copy with different content (used by truncation)."""
         return replace(self, content=content, cached_tokens=None)
+
+    def describe(self) -> dict:
+        """Full metadata view for debugging, audit, and evaluation joins.
+
+        Distinguishes estimated token counts (the default here) from
+        exact ones — set ``metadata['token_source']`` to 'exact' or a
+        provider tokenizer name when the number was measured, and the
+        view reports it as such. Estimates must never be presented as
+        measured usage.
+        """
+        token_source = self.metadata.get("token_source", "estimate")
+        info = {
+            "id": self.id,
+            "kind": self.kind.value,
+            "trust": self.trust.value,
+            "priority": self.priority,
+            "tokens": self.token_count(),
+            "token_source": token_source,
+            "provenance": self.source.citation() if self.source else "",
+        }
+        if self.timestamp:
+            info["timestamp"] = self.timestamp
+        if self.relevance is not None:
+            info["relevance"] = round(self.relevance, 4)
+        if self.access_scope:
+            info["access_scope"] = self.access_scope
+        if self.selection_reason:
+            info["selection_reason"] = self.selection_reason
+        return info
 
     @property
     def effective_label(self) -> str:
