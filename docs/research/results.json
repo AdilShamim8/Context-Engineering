@@ -1,0 +1,361 @@
+{
+  "evidence_classes_present": [
+    "deterministic_test",
+    "synthetic_simulation"
+  ],
+  "experiments": [
+    {
+      "baseline": "position 0 (first item) expected recovery",
+      "configuration": {
+        "attention_floor": 0.55,
+        "n_distractors": 20,
+        "positions_swept": 21,
+        "repetitions_per_position": 5,
+        "seed": 7
+      },
+      "dataset_version": "synthetic-fixtures-v1",
+      "evidence_class": "synthetic_simulation",
+      "experiment_id": "E1-placement",
+      "failure_examples": [
+        "middle position 10: expected recovery 0.55 vs 1.0 at position 0"
+      ],
+      "hypothesis": "Expected recovery follows a U-shaped profile: high at the ends of the context, lowest in the middle (Liu et al., 2023, qualitative shape).",
+      "limitations": "SYNTHETIC: the attention profile is illustrative, not fit to any model; it demonstrates the executable protocol, not real-model context rot. Real-model verification requires the optional runner with a live provider.",
+      "metrics": {
+        "expected_fact_recovery_by_position": "synthetic attention weight (0..1)"
+      },
+      "model_version": "synthetic-attention-profile v1 (U-shape, floor 0.55, illustrative \u2014 NOT fit to any real model)",
+      "reproduction": "PYTHONPATH=src python -m context_engineering.research.runner",
+      "research_question": "Does the position of the decisive evidence in the assembled context change expected fact recovery?",
+      "results": {
+        "u_shape_confirmed_under_simulation": true,
+        "weights": {
+          "0": 1.0,
+          "1": 0.955,
+          "10": 0.55,
+          "11": 0.595,
+          "12": 0.64,
+          "13": 0.685,
+          "14": 0.73,
+          "15": 0.775,
+          "16": 0.82,
+          "17": 0.865,
+          "18": 0.91,
+          "19": 0.955,
+          "2": 0.91,
+          "20": 1.0,
+          "3": 0.865,
+          "4": 0.82,
+          "5": 0.775,
+          "6": 0.73,
+          "7": 0.685,
+          "8": 0.64,
+          "9": 0.595
+        }
+      },
+      "sample_size": 105,
+      "seed": "7"
+    },
+    {
+      "baseline": "length 8 (2 weak positions)",
+      "configuration": {
+        "attention_floor": 0.55,
+        "fixed_position": 4,
+        "max_components": 40,
+        "step": 4,
+        "weak_threshold": 0.7
+      },
+      "dataset_version": "synthetic-fixtures-v1",
+      "evidence_class": "synthetic_simulation",
+      "experiment_id": "E2-length",
+      "failure_examples": [
+        "a fixed position 4 RISES from 0.614 to 0.908 as length grows \u2014 a positional profile rewards front placement, so it cannot reproduce length dilution"
+      ],
+      "hypothesis": "Weakly attended positions grow in count roughly linearly with length while their share stays roughly constant; a fixed front-ish position does NOT decline. True length degradation (RULER, arXiv:2404.06654) is a real-model phenomenon outside this profile's scope.",
+      "limitations": "This experiment's finding is a boundary: the synthetic profile is purely positional, so length degradation claims need real-model runs (RULER's configurable-length protocol is the reference). The profile is NOT fit to any model.",
+      "metrics": {
+        "fixed_position_weight": "weight at the same absolute position as length grows",
+        "weak_share": "count / total",
+        "weakly_attended_positions": "count with weight < 0.7"
+      },
+      "model_version": "synthetic-attention-profile v1 (U-shape, floor 0.55, illustrative \u2014 NOT fit to any real model)",
+      "reproduction": "PYTHONPATH=src python -m context_engineering.research.runner",
+      "research_question": "What does growing context length change in a purely positional attention profile \u2014 and what can such a profile NOT establish?",
+      "results": {
+        "can_establish_length_rot": false,
+        "fixed_position_does_not_decline": true,
+        "fixed_position_weights": {
+          "12": 0.673,
+          "16": 0.76,
+          "20": 0.811,
+          "24": 0.843,
+          "28": 0.867,
+          "32": 0.884,
+          "36": 0.897,
+          "40": 0.908,
+          "8": 0.614
+        },
+        "weak_count_grows": true,
+        "weak_counts": {
+          "12": 4,
+          "16": 4,
+          "20": 6,
+          "24": 8,
+          "28": 8,
+          "32": 10,
+          "36": 12,
+          "40": 12,
+          "8": 2
+        },
+        "weak_shares": {
+          "12": 0.333,
+          "16": 0.25,
+          "20": 0.3,
+          "24": 0.333,
+          "28": 0.286,
+          "32": 0.312,
+          "36": 0.333,
+          "40": 0.3,
+          "8": 0.25
+        }
+      },
+      "sample_size": 9,
+      "seed": "n/a \u2014 fully deterministic"
+    },
+    {
+      "baseline": "0 distractors",
+      "configuration": {
+        "attention_floor": 0.55,
+        "evidence_position": 2,
+        "max_noise": 30,
+        "seed": 11,
+        "step": 6
+      },
+      "dataset_version": "synthetic-fixtures-v1",
+      "evidence_class": "synthetic_simulation",
+      "experiment_id": "E3-noise",
+      "failure_examples": [
+        "conflicting variant at max noise still shows weight 0.942 \u2014 the profile measures detection, not adoption of the WRONG claim; a real model may confidently answer 3 days instead of 5."
+      ],
+      "hypothesis": "All three noise kinds dilute attention with count; conflicting noise additionally risks wrong-answer adoption regardless of attention weight.",
+      "limitations": "The attention profile cannot express wrong-answer adoption \u2014 that is the documented gap between this simulation and real-model conflict behavior.",
+      "metrics": {
+        "expected_recovery_by_noise_count": "attention weight at fixed evidence position"
+      },
+      "model_version": "synthetic-attention-profile v1 (U-shape, floor 0.55, illustrative \u2014 NOT fit to any real model)",
+      "reproduction": "PYTHONPATH=src python -m context_engineering.research.runner",
+      "research_question": "How do irrelevant, redundant, and conflicting distractors affect expected recovery of fixed evidence?",
+      "results": {
+        "attention_declines_with_noise_under_simulation": true,
+        "conflict_risk_not_captured_by_attention": true,
+        "curves": {
+          "conflicting": {
+            "0": 1.9,
+            "12": 0.862,
+            "18": 0.905,
+            "24": 0.928,
+            "30": 0.942,
+            "6": 0.743
+          },
+          "irrelevant": {
+            "0": 1.9,
+            "12": 0.862,
+            "18": 0.905,
+            "24": 0.928,
+            "30": 0.942,
+            "6": 0.743
+          },
+          "redundant": {
+            "0": 1.9,
+            "12": 0.862,
+            "18": 0.905,
+            "24": 0.928,
+            "30": 0.942,
+            "6": 0.743
+          }
+        }
+      },
+      "sample_size": 18,
+      "seed": "11"
+    },
+    {
+      "baseline": "no compression (facts 6/6, full token cost)",
+      "configuration": {
+        "required_fact_markers": 6,
+        "strategies": [
+          "none",
+          "truncation",
+          "extractive",
+          "structured-summary",
+          "hierarchical",
+          "model-based-compaction"
+        ]
+      },
+      "dataset_version": "synthetic-fixtures-v1",
+      "evidence_class": "deterministic_test",
+      "experiment_id": "E4-compression",
+      "failure_examples": [
+        "truncation retained only 4/6 facts \u2014 head-cutting is lossy exactly where answers live"
+      ],
+      "hypothesis": "Structured summaries and hierarchical layouts retain facts at a fraction of the tokens; head truncation loses tail facts; extractive compression sits between.",
+      "limitations": "Fact presence \u2260 semantic preservation: a fact can appear yet be stripped of negation or scope ('up to 5 days' vs '5 days minimum' both match the marker). Model-based compaction NOT RUN (needs a live provider, bounded budget).",
+      "metrics": {
+        "compression_ratio": "tokens/full_tokens",
+        "facts_retained": "count of 6 markers present"
+      },
+      "model_version": "deterministic mechanics (token estimator v1, fact-marker matching)",
+      "reproduction": "PYTHONPATH=src python -m context_engineering.research.runner",
+      "research_question": "Which compression strategy preserves the most required facts per token?",
+      "results": {
+        "best_facts_per_token_under_deterministic_matching": "structured-summary",
+        "strategies": {
+          "extractive": {
+            "compression_ratio": 0.622,
+            "facts_retained": 6,
+            "tokens": 79
+          },
+          "hierarchical": {
+            "compression_ratio": 0.772,
+            "facts_retained": 6,
+            "tokens": 98
+          },
+          "model-based-compaction": {
+            "status": "NOT RUN \u2014 requires live provider (opt-in)"
+          },
+          "none": {
+            "compression_ratio": 1.0,
+            "facts_retained": 6,
+            "tokens": 127
+          },
+          "structured-summary": {
+            "compression_ratio": 0.409,
+            "facts_retained": 4,
+            "tokens": 52
+          },
+          "truncation": {
+            "compression_ratio": 0.496,
+            "facts_retained": 4,
+            "tokens": 63
+          }
+        }
+      },
+      "sample_size": 6,
+      "seed": "n/a \u2014 fully deterministic"
+    },
+    {
+      "baseline": "full-history inclusion (no budget) \u2014 the unmeasured ideal",
+      "configuration": {
+        "budget_tokens": 60,
+        "n_items": 20,
+        "seed": 3,
+        "strategies": [
+          "budget-aware-default",
+          "budget-aware-prioritized",
+          "diversity",
+          "hybrid",
+          "recency",
+          "relevance"
+        ]
+      },
+      "dataset_version": "synthetic-fixtures-v1",
+      "evidence_class": "deterministic_test",
+      "experiment_id": "E5-selection",
+      "failure_examples": [
+        "budget-aware-default: input order starves the decisive document \u2014 importance must be ENCODED (priority), not assumed from position"
+      ],
+      "hypothesis": "Selection ORDER decides survival: strategies that rank the decisive document high retain it; recency and arbitrary input order starve it. The budget-aware allocator's own fix is encoding importance as priority, which retains it.",
+      "limitations": "Fixture relevance scores are synthetic; real relevance comes from the selection stage's composite rank, which the retrieval-metrics lab measures.",
+      "metrics": {
+        "decisive_retained": "bool \u2014 decisive doc survives selection"
+      },
+      "model_version": "deterministic mechanics (allocator v1)",
+      "reproduction": "PYTHONPATH=src python -m context_engineering.research.runner",
+      "research_question": "Under a fixed token budget, which selection strategy retains the decisive evidence?",
+      "results": {
+        "strategies": {
+          "budget-aware-default": {
+            "decisive_retained": false,
+            "n_selected": 7,
+            "tokens_allocated": 60
+          },
+          "budget-aware-prioritized": {
+            "decisive_retained": true,
+            "n_selected": 5,
+            "tokens_allocated": 53
+          },
+          "diversity": {
+            "decisive_retained": true,
+            "n_selected": 5,
+            "tokens_allocated": 53
+          },
+          "hybrid": {
+            "decisive_retained": true,
+            "n_selected": 5,
+            "tokens_allocated": 53
+          },
+          "recency": {
+            "decisive_retained": false,
+            "n_selected": 6,
+            "tokens_allocated": 53
+          },
+          "relevance": {
+            "decisive_retained": true,
+            "n_selected": 5,
+            "tokens_allocated": 53
+          }
+        }
+      },
+      "sample_size": 6,
+      "seed": "3"
+    },
+    {
+      "baseline": "full history (constraint guaranteed present, highest cost)",
+      "configuration": {
+        "session_turns": 20,
+        "window_size": 5
+      },
+      "dataset_version": "synthetic-fixtures-v1",
+      "evidence_class": "deterministic_test",
+      "experiment_id": "E6-longhorizon",
+      "failure_examples": [
+        "sliding-window: constraint gone by construction after turn 6 \u2014 step 8+ violates it without noticing"
+      ],
+      "hypothesis": "Sliding windows lose the constraint; window+notes and compaction preserve it at a fraction of full history's size.",
+      "limitations": "Presence in context \u2260 compliance by the model \u2014 constraint adherence is a model behavior (synthetic/live), while presence is the measurable floor. Live-model compaction quality is NOT RUN.",
+      "metrics": {
+        "constraint_survives": "constraint string present in assembled context"
+      },
+      "model_version": "deterministic mechanics (constraint-presence matching)",
+      "reproduction": "PYTHONPATH=src python -m context_engineering.research.runner",
+      "research_question": "Which conversation policy keeps an early hard constraint alive after many turns, and at what component cost?",
+      "results": {
+        "policies": {
+          "compaction": {
+            "components": 4,
+            "constraint_survives": true,
+            "recent_turns_retained": 1
+          },
+          "full-history": {
+            "components": 20,
+            "constraint_survives": true,
+            "recent_turns_retained": 1
+          },
+          "sliding-window": {
+            "components": 5,
+            "constraint_survives": false,
+            "recent_turns_retained": 1
+          },
+          "window+notes": {
+            "components": 6,
+            "constraint_survives": true,
+            "recent_turns_retained": 1
+          }
+        }
+      },
+      "sample_size": 4,
+      "seed": "n/a \u2014 fully deterministic"
+    }
+  ],
+  "protocol": "records validated by research.protocol.validate_record",
+  "suite": "context-rot-research"
+}
