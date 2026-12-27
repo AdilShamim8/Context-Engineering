@@ -28,6 +28,12 @@ This file tracks what exists, what is planned, and what comes next. The curricul
 
 Tracked in `docs/audit/context-engineering-upgrade.md`; branch `feat/context-engineering-next-generation`. Implemented: canonical citation validation (fix), retrieval + context metrics, dense/hybrid retrieval behind an EmbeddingProvider, Agent Skills registry with security fixtures, the context failure laboratory, the sharded-search simulator, the optional DSPy track (offline-first, live results NOT RUN), three new labs, interview expansion, learning routes, and the source-to-artifact matrix. Test suite: 212 → 324+ tests, all deterministic and offline.
 
+## Research platform upgrade (2026-12-27) — feat/context-engineering-research-platform
+
+Built on the recovered next-generation branch. Status of the original five planned iterations: **local semantic retrieval adapter — DONE** (`adapters/local_semantic.py`, corpus-learned, offline); **expanded interview preparation — DONE** (35 files: decision frameworks, retrieval-scale, skills, DSPy Q&A, design cases II, spaced-repetition export); **licensing decision — DOCUMENTED** (`docs/audit/licensing-decision.md`; owner approval still required); **deeper chapter examples — DELIVERED AS RESEARCH** (nine protocol-validated experiments replace static examples with executable ones); **model-backed exercise pack — WIRED, NOT RUN** (provider paths implemented and contract-tested; live runs are opt-in by design).
+
+New capabilities: context-rot research suite, benchmark suite with three-way splits, scoped memory with per-user erasure, agent handoffs, tool output safety, recursive redaction, component metadata contract, context debugging views, query expansion, DSPy context-selection program, and the eight-playground learning site. Validation: 449 tests green, 9/9 labs runnable, 16 project specs surface-validated (`docs/validation/labs-and-projects.md`).
+
 ## Deliberate scope decisions
 
 1. **No license yet.** A license is a legal decision that belongs to the repository owner and is not added silently (see `docs/audit/2026-10-20-audit.md`). MIT or Apache-2.0 are common choices for educational code. Until resolved, others have no formal permission to reuse the content.
