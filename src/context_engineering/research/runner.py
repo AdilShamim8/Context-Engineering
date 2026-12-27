@@ -12,6 +12,7 @@ import json
 import sys
 from pathlib import Path
 
+from .agent_memory import run_agent_memory_experiments
 from .experiments import run_all_experiments
 from .protocol import validate_record
 
@@ -24,7 +25,7 @@ def main(argv: list | None = None) -> int:
     parser.add_argument("--out", default=str(DEFAULT_RESULTS), help="results JSON path")
     args = parser.parse_args(argv)
 
-    records = run_all_experiments()
+    records = run_all_experiments() + run_agent_memory_experiments()
     problems: dict = {}
     for record in records:
         issues = validate_record(record)
@@ -35,7 +36,7 @@ def main(argv: list | None = None) -> int:
         return 2
 
     payload = {
-        "suite": "context-rot-research",
+        "suite": "context-rot-and-agent-memory-research",
         "protocol": "records validated by research.protocol.validate_record",
         "evidence_classes_present": sorted({r.evidence_class for r in records}),
         "experiments": [r.to_dict() for r in records],
