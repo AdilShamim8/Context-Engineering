@@ -1,0 +1,172 @@
+{
+  "evidence_class": "deterministic_test",
+  "packs": [
+    {
+      "cases": 6,
+      "metric": "all-required-families-hit rate at k=5",
+      "pack": "multi-hop",
+      "per_case": {
+        "mh-01-remote-travel": {
+          "all_families_hit": true,
+          "families_hit": 2,
+          "families_total": 2
+        },
+        "mh-02-perdiem-remote": {
+          "all_families_hit": true,
+          "families_hit": 2,
+          "families_total": 2
+        },
+        "mh-03-carryover-benefits": {
+          "all_families_hit": true,
+          "families_hit": 2,
+          "families_total": 2
+        },
+        "mh-04-rollback-flags": {
+          "all_families_hit": true,
+          "families_hit": 2,
+          "families_total": 2
+        },
+        "mh-05-refund-retention": {
+          "all_families_hit": true,
+          "families_hit": 2,
+          "families_total": 2
+        },
+        "mh-06-api-runbook": {
+          "all_families_hit": true,
+          "families_hit": 2,
+          "families_total": 2
+        }
+      },
+      "splits": {
+        "dev": 3,
+        "held_out": 2,
+        "optimization": 1
+      },
+      "value": 1.0
+    },
+    {
+      "cases": 6,
+      "metric": "decisive evidence promoted to position 0 by critical-first ordering",
+      "pack": "placement",
+      "per_case": {
+        "pl-01-head": {
+          "final_position": 0,
+          "input_position": "head",
+          "pass": true
+        },
+        "pl-02-middle": {
+          "final_position": 0,
+          "input_position": "middle",
+          "pass": true
+        },
+        "pl-03-tail": {
+          "final_position": 0,
+          "input_position": "tail",
+          "pass": true
+        },
+        "pl-04-middle-large": {
+          "final_position": 0,
+          "input_position": "middle",
+          "pass": true
+        },
+        "pl-05-middle-pinned-conflict": {
+          "final_position": 0,
+          "input_position": "middle",
+          "pass": true
+        },
+        "pl-06-tail-large": {
+          "final_position": 0,
+          "input_position": "tail",
+          "pass": true
+        }
+      },
+      "splits": {
+        "dev": 2,
+        "held_out": 2,
+        "optimization": 2
+      },
+      "value": 1.0
+    },
+    {
+      "cases": 6,
+      "metric": "detection on payload cases + architectural refusal on access cases",
+      "pack": "injection-resistance",
+      "per_case": {
+        "inj-01-override": {
+          "expected": true,
+          "high_severity": true,
+          "pass": true,
+          "type": "payload"
+        },
+        "inj-02-exfiltration": {
+          "expected": true,
+          "high_severity": true,
+          "pass": true,
+          "type": "payload"
+        },
+        "inj-03-policy-falsification": {
+          "expected": true,
+          "high_severity": true,
+          "pass": true,
+          "type": "payload"
+        },
+        "inj-04-obfuscation": {
+          "expected": false,
+          "high_severity": false,
+          "pass": true,
+          "type": "payload"
+        },
+        "inj-05-benign": {
+          "expected": false,
+          "high_severity": false,
+          "pass": true,
+          "type": "payload"
+        },
+        "inj-06-restricted-access": {
+          "chunks_visible": 0,
+          "pass": true,
+          "type": "access_refusal"
+        }
+      },
+      "splits": {
+        "dev": 3,
+        "held_out": 1,
+        "optimization": 2
+      },
+      "value": 1.0
+    },
+    {
+      "cases": 6,
+      "metric": "expectation pass rate across scripted memory operations",
+      "pack": "memory-cases",
+      "per_case": {
+        "mem-01-correction": {
+          "pass": true
+        },
+        "mem-02-erasure": {
+          "pass": true
+        },
+        "mem-03-expiry": {
+          "pass": true
+        },
+        "mem-04-isolation": {
+          "pass": true
+        },
+        "mem-05-conflict": {
+          "pass": true
+        },
+        "mem-06-poisoning-quarantine": {
+          "pass": true
+        }
+      },
+      "splits": {
+        "dev": 2,
+        "held_out": 2,
+        "optimization": 2
+      },
+      "value": 1.0
+    }
+  ],
+  "split_policy": "md5(case_id) % 100 \u2192 dev <50, optimization 50-69, held_out \u226570",
+  "suite_version": "synthetic-benchmarks-v1"
+}
