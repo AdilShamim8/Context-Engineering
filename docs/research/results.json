@@ -354,8 +354,132 @@
       },
       "sample_size": 4,
       "seed": "n/a \u2014 fully deterministic"
+    },
+    {
+      "baseline": "full replay (all three stages re-executed)",
+      "configuration": {
+        "checkpoint_store": "in-memory",
+        "interrupted_after": 2,
+        "stages": [
+          "gather",
+          "analyze",
+          "report"
+        ]
+      },
+      "dataset_version": "synthetic-fixtures-v1",
+      "evidence_class": "deterministic_test",
+      "experiment_id": "E7-resume",
+      "failure_examples": [
+        "without checkpoints, a crash at 'report' forces gather+analyze to re-run \u2014 re-executing non-idempotent side effects"
+      ],
+      "hypothesis": "Checkpointed resume skips completed stages (decisions and outputs travel in the checkpoint), so only the remaining stages re-execute.",
+      "limitations": "Stage functions here are pure counters; real stages with side effects need idempotency keys, which the production-architecture chapters cover.",
+      "metrics": {
+        "stages_reexecuted_on_resume": "count of stage executions after resume"
+      },
+      "model_version": "deterministic mechanics (orchestrator v1)",
+      "reproduction": "PYTHONPATH=src python -m context_engineering.research.runner",
+      "research_question": "Does a checkpointed workflow resume by recomputing exactly the interrupted stage?",
+      "results": {
+        "completed_stage_history": [
+          "gather",
+          "analyze",
+          "report"
+        ],
+        "reexecuted_stages": [
+          "report"
+        ],
+        "replay_would_reexecute": 3,
+        "stages_reexecuted_on_resume": 1,
+        "stages_skipped_via_checkpoint": 2
+      },
+      "sample_size": 3,
+      "seed": "n/a \u2014 fully deterministic"
+    },
+    {
+      "baseline": "pre-correction retrieval (legacy queue answer)",
+      "configuration": {
+        "operations": [
+          "upsert",
+          "retrieve",
+          "correct",
+          "erase",
+          "purge_expired"
+        ],
+        "scopes": [
+          "alice/s1",
+          "bob/s1",
+          "carol/s1"
+        ]
+      },
+      "dataset_version": "synthetic-fixtures-v1",
+      "evidence_class": "deterministic_test",
+      "experiment_id": "E8-memory-lifecycle",
+      "failure_examples": [
+        "a shared-store design with an access filter would pass retrieval tests yet keep bob's query one missing WHERE clause from alice's records \u2014 the structural separation removes the bug class"
+      ],
+      "hypothesis": "Correction supersedes in place; erasure removes the whole scope; expiry purges stale records; a different user's retrieval returns nothing because stores are structurally separate.",
+      "limitations": "In-memory store; production adds persistence (state serialization is provided) and the audit trail is the deletion proof, not a legal erasure process.",
+      "metrics": {
+        "correction_visible": "superseded content no longer retrievable",
+        "cross_scope_hits_for_bob": "security invariant \u2014 must be 0"
+      },
+      "model_version": "deterministic mechanics (scoped memory store v1)",
+      "reproduction": "PYTHONPATH=src python -m context_engineering.research.runner",
+      "research_question": "Do memory retrieval, correction, erasure, and expiry behave inside one scope \u2014 and does another scope see anything?",
+      "results": {
+        "alice_record_leaking_into_bob": 0,
+        "correction_visible": true,
+        "cross_scope_exposure_if_isolation_broke": 1,
+        "cross_scope_hits_for_bob": 1,
+        "expired_records_purged": 1,
+        "hits_after_erasure": 0,
+        "hits_before_correction": 1,
+        "scope_erasure_count": 1,
+        "superseded_flag_recorded": true
+      },
+      "sample_size": 6,
+      "seed": "n/a \u2014 fully deterministic"
+    },
+    {
+      "baseline": "full 20-turn history transfer",
+      "configuration": {
+        "handoff_fields": 5,
+        "turns_in_baseline": 20
+      },
+      "dataset_version": "synthetic-fixtures-v1",
+      "evidence_class": "deterministic_test",
+      "experiment_id": "E9-handoff",
+      "failure_examples": [
+        "forwarding raw history ships 20 turns to a receiver that needs 5 facts \u2014 the receiver's budget then pays for chatter it cannot use"
+      ],
+      "hypothesis": "A handoff carries the brief, findings, constraints, and next step at a fraction of full-history tokens, with history structurally absent.",
+      "limitations": "Token counts are heuristic estimates, and the handoff's QUALITY depends on the sending agent's distillation \u2014 a bad handoff loses facts a transcript would have kept; the E6-style constraint-presence floor is the measurable part.",
+      "metrics": {
+        "handoff_tokens_estimated": "heuristic estimate",
+        "history_components_attached": "must be 0 \u2014 the structural isolation claim"
+      },
+      "model_version": "deterministic mechanics (component model + heuristic tokenizer)",
+      "reproduction": "PYTHONPATH=src python -m context_engineering.research.runner",
+      "research_question": "How much context does a structured handoff transfer compared with forwarding the full conversation, and does the constraint set survive?",
+      "results": {
+        "component_kinds": [
+          "state",
+          "state",
+          "state",
+          "state",
+          "state"
+        ],
+        "constraint_survives": true,
+        "full_history_tokens_estimated": 260,
+        "handoff_components": 5,
+        "handoff_tokens_estimated": 100,
+        "history_components_attached": 0
+      },
+      "sample_size": 5,
+      "seed": "n/a \u2014 fully deterministic"
     }
   ],
   "protocol": "records validated by research.protocol.validate_record",
-  "suite": "context-rot-research"
+  "suite": "context-rot-and-agent-memory-research"
 }
