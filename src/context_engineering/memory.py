@@ -181,3 +181,112 @@ class MemoryStore:
             store.records[record.record_id] = record
         store.audit = list(state["audit"])
         return store
+
+
+# ---------------------------------------------------------------------------
+# Scoped memory — structural user/session isolation (Workstream E)
+# ---------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class MemoryScope:
+    """Who a memory belongs to: one user, one session.
+
+    Isolation is structural, not a filter: each scope owns a SEPARATE
+    MemoryStore, so a cross-scope leak requires walking into another
+    store's dict — there is no shared index to forget to filter.
+    """
+
+    user_id: str
+    session_id: str = ""
+
+    def __post_init__(self):
+        if not self.user_id or not self.user_id.strip():
+            raise ValueError("user_id must be a non-empty string")
+
+    @property
+    def key(self) -> str:
+        base = f"user:{self.user_id}"
+        return f"{base}/session:{self.session_id}" if self.session_id else base
+
+
+class ScopedMemoryStore:
+    """One MemoryStore per (user, session) scope.
+
+    The multi-tenant memory boundary: retrieval, correction, deletion,
+    and expiry all operate inside a caller's scope. ``delete_scope``
+    implements per-user erasure (the data-deletion right), and
+    ``cross_scope_leak_count`` is the measurable security invariant —
+    it must always be zero.
+    """
+
+    def __init__(self) -> None:
+        self._stores: dict = {}
+
+    def store_for(self, scope: MemoryScope) -> MemoryStore:
+        if scope.key not in self._stores:
+            self._stores[scope.key] = MemoryStore()
+        return self._stores[scope.key]
+
+    def upsert(self, scope: MemoryScope, record: MemoryRecord) -> dict:
+        return self.store_for(scope).upsert(record)
+
+    def retrieve(self, scope: MemoryScope, query: str, k: int = 4,
+                access_policy: AccessPolicy | None = None) -> list:
+        return self.store_for(scope).retrieve(query, k=k, access_policy=access_policy)
+
+    def delete(self, scope: MemoryScope, record_id: str, reason: str = "user request") -> bool:
+        return self.store_for(scope).delete(record_id, reason=reason)
+
+    def delete_scope(self, scope: MemoryScope, reason: str = "user request") -> int:
+        """Erase every memory in one scope — the per-user deletion right."""
+        store = self._stores.pop(scope.key, None)
+        if store is None:
+            return 0
+        count = len(store.records)
+        store.delete_all(reason=reason)
+        return count
+
+    def purge_expired(self, today: date | None = None) -> list:
+        purged = []
+        for store in self._stores.values():
+            purged.extend(store.purge_expired(today))
+        return purged
+
+    def record_count(self, scope: MemoryScope) -> int:
+        return len(self.store_for(scope).records)
+
+    def cross_scope_exposure_count(self, owner: MemoryScope, query: str) -> int:
+        """How many OTHER-scope records would surface if retrieval ignored scope.
+
+        This is the blast radius of an isolation bug, not a leak count:
+        ``retrieve`` structurally never queries another scope's store, so
+        the actual leak is zero BY CONSTRUCTION. The tests assert both
+        facts: retrieval returns nothing foreign, and this counter stays
+        honest about how much would surface if that construction broke.
+        """
+        query_words = set(WORD_RE.findall(query.lower()))
+        if not query_words:
+            return 0
+        exposure = 0
+        for key, store in self._stores.items():
+            if key == owner.key:
+                continue
+            for record in store.records.values():
+                content_words = set(WORD_RE.findall(record.content.lower()))
+                if query_words & content_words:
+                    exposure += 1
+        return exposure
+
+    def to_state(self) -> dict:
+        return {
+            "scopes": {
+                key: store.to_state() for key, store in sorted(self._stores.items())
+            }
+        }
+
+    @classmethod
+    def from_state(cls, state: dict) -> "ScopedMemoryStore":
+        scoped = cls()
+        for key, store_state in state.get("scopes", {}).items():
+            scoped._stores[key] = MemoryStore.from_state(store_state)
+        return scoped
