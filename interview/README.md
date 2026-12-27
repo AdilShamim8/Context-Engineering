@@ -77,6 +77,8 @@ If you can walk an interviewer through what each command prints — and why the 
 | [qa-retrieval-scale.md](qa-retrieval-scale.md) | Search at scale: inverted indexes, sharding, ANN, freshness |
 | [qa-agent-skills.md](qa-agent-skills.md) | Skills vs. tools vs. MCP vs. subagents; progressive disclosure security |
 | [design-cases-2.md](design-cases-2.md) | Six new design cases with trade-off tables and solution outlines |
+| [qa-decision-frameworks.md](qa-decision-frameworks.md) | The four decision calls: prompt vs context, window vs retrieval, retrieval vs fine-tuning, cost ladder |
+| [spaced-repetition.csv](spaced-repetition.csv) | Anki-ready export of every flashcard (deck,prompt,answer) |
 
 ## Standing rule
 
