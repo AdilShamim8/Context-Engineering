@@ -2,6 +2,18 @@
 
 All notable changes to this repository are documented here. Dates are ISO. Each entry links the area it touched.
 
+## 2026-12-27 — the research platform upgrade (branch: feat/context-engineering-research-platform)
+
+- **Recovered** the unmerged 53-commit next-generation branch (Phase Zero: no PR had ever been opened; new branch builds on its tip).
+- **Added** the context-rot research suite: nine protocol-validated experiments with recorded results and explicit evidence classes — including E2, which documents what a positional profile *cannot* establish (research honesty as a result).
+- **Added** the benchmark suite: four deterministic packs, provenance + versioning, three-way dev/optimization/held-out splits, no blended leaderboard.
+- **Added** scoped memory (structural user/session isolation, per-scope erasure, exposure counter) and history-free agent handoffs.
+- **Added** the local semantic embedding adapter (roadmap objective) and pseudo-relevance query expansion — with the ranking-shift failure mode pinned as a regression test.
+- **Added** tool output safety (bounding, validation, wrapping) and recursive trace redaction with statistics; memory poisoning screening with hostile fixtures.
+- **Added** the component metadata contract (timestamp, relevance, access scope, selection reason, estimate/exact token provenance) and context debugging views (allocation dump, before/after diff).
+- **Added** the eight-playground learning site over recorded engine output, plus authoritative repo statistics (`scripts/repo_stats.py`), project/labs validation, decision-framework interview material, and the spaced-repetition export.
+- **Tests** 324 → 449 (plus 24 subtests), all offline and deterministic.
+
 ## 2026-12-17 — the next-generation upgrade (branch: feat/context-engineering-next-generation)
 
 - **Fixed** citation validation: exact canonical ID matching replaces substring identity; fabricated, duplicate, ambiguous, and cross-tenant citation IDs are detected; abstention is an explicit contract (`citations.py`, `test_citations.py`).
