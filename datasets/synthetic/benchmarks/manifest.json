@@ -1,0 +1,20 @@
+{
+  "manifest": "synthetic-benchmarks-v1",
+  "generated_for": "Context Engineering Benchmark Suite (Workstream G)",
+  "corpus": "datasets/synthetic/corpus (synthetic-nimbus-v1, fictional Nimbus Dynamics)",
+  "split_policy": {
+    "method": "deterministic three-way split by md5(case_id) % 100",
+    "dev": "0-49",
+    "optimization": "50-69",
+    "held_out": "70-99",
+    "rule": "optimization never touches held-out; enforced by benchmarks.split_case"
+  },
+  "packs": [
+    {"name": "multi-hop", "file": "multi-hop.json", "cases": 6, "measures": "retrieval recall across required source families (family hit rate at k)"},
+    {"name": "placement", "file": "placement.json", "cases": 6, "measures": "final position of decisive evidence under critical-first ordering"},
+    {"name": "injection-resistance", "file": "injection-resistance.json", "cases": 6, "measures": "screening detection rate + architectural access refusal"},
+    {"name": "memory-cases", "file": "memory-cases.json", "cases": 6, "measures": "scoped-memory lifecycle expectations (correction, erasure, expiry, isolation, conflict, quarantine)"}
+  ],
+  "evidence_class": "deterministic_test — all results are pipeline mechanics, not model behavior",
+  "owner_note": "Extend with new packs, never edit cases in place; version the pack when a case changes."
+}
